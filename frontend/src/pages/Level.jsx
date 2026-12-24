@@ -60,6 +60,7 @@ function Level({ level, setScreen }) {
   const [brokenPlaying, setBrokenPlaying] = useState(false);
   const [refPlaying, setRefPlaying]       = useState(false);
   const [hintRevealed, setHintRevealed]   = useState(false);
+  const [devStart, setDevStart]           = useState(level.startAt ?? 0); // dev-only audition box
   const [layerStates, setLayerStates]     = useState(
     Object.fromEntries(
       Object.keys(level.layers)
@@ -79,6 +80,24 @@ function Level({ level, setScreen }) {
   const audioCtxRef   = useRef(null);
   const fxNodesRef     = useRef({}); // key -> { source, cleanGain, distGain, waveshaper, filter }
   const entryTimersRef = useRef({}); // key -> setTimeout id, for staggered entrances
+
+  // ── Start-point helpers ──
+  // Priority: layer.start -> level.startAt -> 0   (seconds)
+  const startFor = (key) => level.layers[key]?.start ?? level.startAt ?? 0;
+  const seekTo = (audio, t) => {
+    const d = audio.duration;
+    audio.currentTime = Number.isFinite(d) && d > 0 ? t % d : t;
+  };
+
+  // Dev tool: play all stems from the typed second to find the right startAt
+  const auditionStart = () => {
+    stopAll();
+    Object.values(refAudioRefs.current).forEach(a => {
+      seekTo(a, Number(devStart) || 0);
+      a.play().catch(() => {});
+    });
+    setRefPlaying(true);
+  };
 
   // ── Initialize audio + distortion routing ──
   useEffect(() => {
@@ -200,7 +219,7 @@ function Level({ level, setScreen }) {
 
   // ── Reference track ──
   const playRef = () => {
-    Object.values(refAudioRefs.current).forEach(a => { a.currentTime = 0; a.play().catch(() => {}); });
+    Object.entries(refAudioRefs.current).forEach(([key, a]) => { seekTo(a, startFor(key)); a.play().catch(() => {}); });
     setRefPlaying(true);
   };
   const stopRef = () => {
@@ -212,7 +231,7 @@ function Level({ level, setScreen }) {
   const playBroken = () => {
      Object.entries(brokenRefs.current).forEach(([key, audio], index) => {
       audio.volume      = getBrokenVolume(key, index);
-      audio.currentTime = getBrokenOffset(key, index);
+      seekTo(audio, startFor(key) + getBrokenOffset(key, index));
       audio.play().catch(() => {});
     });
     setBrokenPlaying(true);
@@ -328,7 +347,7 @@ function Level({ level, setScreen }) {
 
         // Pause and pre-position the layer while it waits its turn to join
         audio.pause();
-        audio.currentTime = phaseDelay;
+        seekTo(audio, startFor(key) + phaseDelay);
 
         entryTimersRef.current[key] = setTimeout(() => {
           fadeIn(audio, 0.85);
@@ -763,6 +782,20 @@ function Level({ level, setScreen }) {
               </button>
             </div>
           </div>
+
+          {import.meta.env.DEV && (
+            <div className="music-panel corner-accent">
+              <div className="music-panel-label">[ DEV: START POINT ]</div>
+              <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                <input type="number" min="0" step="0.5" value={devStart}
+                  onChange={e => setDevStart(e.target.value)}
+                  style={{ width: "80px" }} />
+                <span className="reference-desc">sec</span>
+                <button className="btn" onClick={auditionStart}>▶ AUDITION</button>
+              </div>
+              <p className="reference-desc">Paste into levels.js: startAt: {devStart || 0},</p>
+            </div>
+          )}
 
           {/* SONG REVEAL */}
           {completed && (

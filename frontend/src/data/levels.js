@@ -4,6 +4,7 @@ export const levels = [
   {
     id: 0,
     order: 0,
+    startAt: 0,
     title: "Level 0 — The First Beat",
     locked: false,
     password: null,
@@ -42,6 +43,7 @@ export const levels = [
   {
     id: 1,
     order: 10,
+    startAt: 0,
     title: "Level — Data Echoes",
     locked: true,
     password: "THE BEGINNING",
@@ -119,6 +121,7 @@ console.log(formatReport("Cy", 19, 100));
   {
     id: 3,
     order: 20,
+    startAt: 0,
     title: "Level — Mirror Logic",
     locked: true,
     password: "Lone Signal", // ← update once Data Echoes' songName is picked
@@ -196,6 +199,7 @@ console.log(isPalindrome(10));
   {
     id: 2,
     order: 30,
+    startAt: 0,
     title: "Level — Even Frequency",
     locked: true,
     password: "16 PUNKS",
@@ -274,6 +278,7 @@ console.log(sumEven([2, 4, 6, 8]));
   {
     id: 4,
     order: 40,
+    startAt: 0,
     title: "Level — Positive Squares",
     locked: true,
     password: "Static Tomorrow",
@@ -351,6 +356,7 @@ console.log(filterSquares([2, 4, 6]).join(", "));
   {
     id: 5,
     order: 50,
+    startAt: 0,
     title: "Level — Signal Memory",
     locked: true,
     password: "Memory Leak", // ← update once Positive Squares' songName is picked
@@ -416,7 +422,7 @@ console.log(uniqueValues([]).join(", "));
       bass:   { label: "BASS",   desc: "Precision",      color: "var(--accent-pink)"   },
       melody: { label: "SAMPLE", desc: "All tests pass", color: "var(--accent-green)"  },
     },
-    // ⚠ PLACEHOLDER — no real audio provided for this level yet.
+
     layers: {
       drums:  { src: "/audio/signal_memory_drums.m4a",  broken: true },
       chords: { src: "/audio/signal_memory_chords.m4a", broken: true },
@@ -428,9 +434,10 @@ console.log(uniqueValues([]).join(", "));
 {
     id: 6,
     order: 60,
+    startAt: 0,
     title: "Level — Loudest Voice",
     locked: true,
-    password: "Galactic Transit", // ← update once Signal Memory's songName is picked
+    password: "Galactic Transit",
     challenge: "Complete the mostFrequent function.\n\nGiven a list of integers, return the value that appears most often. If there's a tie, return the SMALLEST tied value.",
     examples: [
       { input: "mostFrequent([1, 3, 2, 3, 4, 3])", output: "3" },
@@ -504,6 +511,7 @@ console.log(mostFrequent([7]));
   {
     id: 7,
     order: 70,
+    startAt: 4.5,
     title: "Level — Peak Signal",
     locked: true,
     password: "Synthetic Breath", // ← update once Loudest Voice's songName is picked
@@ -572,15 +580,16 @@ console.log(topScorer([{name:"Max",score:50},{name:"Ann",score:50}]));
     },
     // ⚠ PLACEHOLDER — no real audio provided for this level yet.
     layers: {
-      drums:  { src: "/audio/PLACEHOLDER_peak_signal_drums.mp3",  broken: true },
+      drums:  { src: "/audio/Sophia_Stel_-_Ill_Take_It_Official_Music_Video_drums.m4a",  broken: true },
       chords: { src: "/audio/PLACEHOLDER_peak_signal_chords.mp3", broken: true },
-      bass:   { src: "/audio/PLACEHOLDER_peak_signal_bass.mp3",   broken: true },
-      melody: { src: "/audio/PLACEHOLDER_peak_signal_melody.mp3", broken: true },
+      bass:   { src: "/audio/Sophia_Stel_-_Ill_Take_It_Official_Music_Video_bass.m4a",   broken: true },
+      melody: { src: "/audio/Sophia_Stel_-_Ill_Take_It_Official_Music_Video_other.m4a", broken: true },
     },
   },
   {
     id: 8,
     order: 80,
+    startAt: 0,
     isBoss: true,
     title: "BOSS — Signal Report",
     locked: true,
@@ -656,16 +665,17 @@ console.log(processSignals([{type:"audio",value:-1},{type:"video",value:3}]));
     },
     // ⚠ PLACEHOLDER — add real audio (needs 5 stems: drums/chords/bass/melody/lead)
     layers: {
-      drums:  { src: "/audio/PLACEHOLDER_boss1_drums.mp3",  broken: true },
-      chords: { src: "/audio/PLACEHOLDER_boss1_chords.mp3", broken: true },
-      bass:   { src: "/audio/PLACEHOLDER_boss1_bass.mp3",   broken: true },
-      melody: { src: "/audio/PLACEHOLDER_boss1_melody.mp3", broken: true },
-      lead:   { src: "/audio/PLACEHOLDER_boss1_lead.mp3",   broken: true },
+      drums:  { src: "/audio/Ninajirachi_-_Fuck_My_Computer_Official_Video_drums.m4a",  broken: true },
+      chords: { src: "/audio/Ninajirachi_-_Fuck_My_Computer_Official_Video_guitar.m4a", broken: true },
+      bass:   { src: "/audio/Ninajirachi_-_Fuck_My_Computer_Official_Video_bass.m4a",   broken: true },
+      melody: { src: "/audio/Ninajirachi_-_Fuck_My_Computer_Official_Video_other.m4a", broken: true },
+      lead:   { src: "/audio/Ninajirachi_-_Fuck_My_Computer_Official_Video_vocals.m4a",   broken: true },
     },
   },
   {
     id: 9,
     order: 90,
+    startAt: 0,
     title: "Level — Echo Chamber",
     locked: true,
     password: "TBD", // ← update once Signal Report's songName is picked
@@ -734,6 +744,7 @@ console.log(fib(7));
   },{
     id: 10,
     order: 100,
+    startAt: 0,
     title: "Level — Compressed Wave",
     locked: true,
     password: "TBD",
@@ -803,6 +814,7 @@ console.log(compress(""));
   {
     id: 11,
     order: 110,
+    startAt: 0,
     title: "Level — Binary Trace",
     locked: true,
     password: "TBD",
@@ -872,6 +884,7 @@ console.log(binarySearch([1, 3, 5, 7, 9], 4));
    {
     id: 12,
     order: 120,
+    startAt: 0,
     title: "Level — Distance Sort",
     locked: true,
     password: "TBD",
@@ -938,6 +951,7 @@ console.log(sortByDistance([10, 2, 7], 5).join(", "));
   {
     id: 13,
     order: 130,
+    startAt: 0,
     title: "Level — Stacked Signal",
     locked: true,
     password: "TBD",
@@ -1008,6 +1022,7 @@ console.log(isBalanced("([{}])"));
    {
     id: 14,
     order: 140,
+    startAt: 0,
     isBoss: true,
     title: "BOSS — Signal Depth",
     locked: true,
@@ -1092,7 +1107,7 @@ console.log(rankSignals(["()", "(())", "()()"]));
     },
   },{
     id: 15, 
-    order: 150, title: "Level — Tree Echo", locked: true, 
+    order: 150, startAt: 0, title: "Level — Tree Echo", locked: true, 
     password: "TBD",
     challenge: "Complete inorder.\n\nGiven a binary tree as nested objects ({val,left,right}, or null), return its in-order traversal values comma-joined.",
     examples: [
@@ -1147,7 +1162,8 @@ console.log(inorder({val:5,left:{val:3,left:{val:1},right:{val:4}},right:{val:8}
   },
   {
     id: 16, 
-    order: 160, 
+    order: 160,
+    startAt: 0,
     title: "Level — Graph Pulse", locked: true, 
     password: "TBD",
     challenge: "Complete bfs.\n\nGiven a graph as an adjacency dict/object (node -> list of neighbors) and a start node, return the BFS visit order, comma-joined.",
@@ -1198,7 +1214,7 @@ console.log(bfs({x:[]}, "x").join(","));
   },
   //shouldnt we add a dfs function too to the level 16?????????????????
    {
-    id: 17, order: 165, title: "Level — Deep Pulse", locked: true, password: "TBD",
+    id: 17, order: 165, startAt: 0, title: "Level — Deep Pulse", locked: true, password: "TBD",
     challenge: "Complete dfs.\n\nGiven a graph (node -> list of neighbors) and a start node, return the DFS visit order, comma-joined.",
     examples: [{ input: 'dfs({a:["b","c"],b:["d"],c:["d"],d:[]}, "a")', output: "a,b,d,c" }],
     description: "One path, followed all the way down, before another begins.",
@@ -1245,7 +1261,7 @@ console.log(dfs({x:[]}, "x").join(","));
     },
   },
   {
-    id: 18, order: 170, title: "Level — Pair Match", locked: true, password: "TBD",
+    id: 18, order: 170, startAt: 0, title: "Level — Pair Match", locked: true, password: "TBD",
     challenge: "Complete twoSum.\n\nGiven a list of integers and a target, return the indices [i,j] of the two numbers that add up to target. Return [] if none found.",
     examples: [
       { input: "twoSum([2,7,11,15], 9)", output: "0,1" },
@@ -1299,7 +1315,7 @@ console.log(twoSum([3, 2, 4], 6).join(","));
     },
   },
   {
-    id: 19, order: 180, title: "Level — Step Memory", locked: true, password: "TBD",
+    id: 19, order: 180, startAt: 0, title: "Level — Step Memory", locked: true, password: "TBD",
     challenge: "Complete climb.\n\nGiven n stairs, where each step takes 1 or 2 stairs at a time, return the number of distinct ways to reach the top. Use memoization.",
     examples: [
       { input: "climb(2)", output: "2" },
@@ -1361,7 +1377,8 @@ console.log(climb(5));
 
   {
     id: 20, 
-    order: 190, 
+    order: 190,
+    startAt: 0,
     isBoss: true, 
     title: "FINAL BOSS — Network Core", locked: true, 
     password: "TBD",
@@ -1436,8 +1453,6 @@ console.log(networkSummary({x:[]}, "x"));
 
 
 ];
-
-
 
 
 
