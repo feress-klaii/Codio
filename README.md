@@ -1,262 +1,67 @@
-<div align="center">
-  <img src="https://img.shields.io/badge/Codio-Code%20Meets%20Sound-0A0F1C?style=for-the-badge&logo=code" alt="Codio" />
-  <h1><img src="https://img.shields.io/badge/🎵-Codio-00F5FF?style=flat-square" alt="Codio logo" /> Codio</h1>
-  <p>
-    <strong>Code. Jam. Sync.</strong>
-  </p>
-  <p>
-    <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React 19" />
-    <img src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite" alt="Vite 8" />
-    <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python" alt="Python" />
-    <img src="https://img.shields.io/badge/FastAPI-API-009688?style=flat-square&logo=fastapi" alt="FastAPI" />
-    <img src="https://img.shields.io/badge/License-MIT-00FF9C?style=flat-square" alt="MIT License" />
-  </p>
-</div>
-
-<p align="center">
-  A cyberpunk coding game where every solution is turned into rhythm, logic, and harmony.
-</p>
-
----
-
-## Overview
-
-Codio is a browser-based programming challenge game where players solve coding tasks, submit their answers, and get instant feedback through a harmony scoring system.
-
-Instead of a normal judge, the app turns your code into a layered soundscape:
-
-- loops drive the drums
-- conditions shape the chords
-- functions anchor the bass
-- correctness and hidden tests complete the melody
-
-The result is a game-like coding experience with progression, challenge unlocks, and a dark neon sci-fi aesthetic.
-
----
-
-## Why it feels different
-
-Codio blends classic coding practice with game feedback:
-
-- write code in a browser editor
-- execute and validate it on the backend
-- review syntax and runtime output
-- score your result against level criteria
-- unlock new challenge states with passwords and progression
-
-This creates a learning loop that feels more like a rhythm-based puzzle than a plain coding exercise.
-
----
-
-## Feature highlights
-
-<table>
-  <tr>
-    <td align="center" valign="top" width="33%">
-      <h3>🎮 Game-driven progression</h3>
-      <p>Levels unlock through challenge flow, password gates, and nested problem progression.</p>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <h3>🧠 Code analysis</h3>
-      <p>Python and JavaScript submissions are checked for structure, logic, syntax, and hidden behavior.</p>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <h3>🎵 Harmony scoring</h3>
-      <p>Correct solutions push the layers into sync and reveal the soundtrack of a level.</p>
-    </td>
-  </tr>
-</table>
-
----
-
-## Stack
-
-### Frontend
-
-- React 19
-- Vite
-- `@monaco-editor/react`
-- `@xterm/xterm`
-- Axios
-- CSS-driven cyberpunk UI
-
-### Backend
-
-- Python 3.12
-- FastAPI
-- AST-based Python analysis
-- JavaScript validation via Node
-- `subprocess` execution sandbox
-- joblib + scikit-learn model artifacts
-
----
-
-## Repository structure
-
-```text
-Codio/
-├── README.md
-├── frontend/
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── vite.config.js
-│   ├── index.html
-│   ├── eslint.config.js
-│   ├── public/
-│   │   ├── favicon.svg
-│   │   ├── icons.svg
-│   │   └── audio/
-│   └── src/
-│       ├── App.jsx
-│       ├── App.css
-│       ├── index.css
-│       ├── main.jsx
-│       ├── assets/
-│       ├── components/
-│       │   └── XTerminal.jsx
-│       ├── data/
-│       │   └── levels.js
-│       ├── pages/
-│       │   ├── Landing.jsx
-│       │   ├── Landing.css
-│       │   ├── LevelSelect.jsx
-│       │   ├── LevelSelect.css
-│       │   ├── Level.jsx
-│       │   └── Level.css
-│       └── utils/
-│           └── Mockrunner.js
-│
-└── frontend/backend/
-    ├── sprint1/
-    │   ├── main.py
-    │   ├── train_model.py
-    │   ├── analyze_js.js
-    │   ├── dump_levels.mjs
-    │   ├── verify_levels.py
-    │   ├── harmony_model.pkl
-    │   ├── harmony_model_meta.pkl
-    │   ├── package.json
-    │   ├── package-lock.json
-    │   └── venv/
-    └── harmony-backend/
-        └── venv/
-```
-
----
-
-## App flow
-
-The application is built around a small state-driven screen flow:
-
-1. Landing screen
-2. Level selection menu
-3. Active coding challenge screen
-
-The main screen routing is centralized in `frontend/src/App.jsx`, while the level definitions and challenge data live in `frontend/src/data/levels.js`.
-
----
-
-## Backend logic
+# Codio
 
-The core service lives in `frontend/backend/sprint1/main.py` and includes:
+**Code. Jam. Sync.** · Single-player coding game · Alpha
 
-- `POST /run-code`
-  - executes submitted code
-  - checks output and syntax errors
-  - returns runtime analysis
+Write Python or JavaScript to bring a track into sync. Each mission pairs a programming challenge with a layered mix. Compare your run with the reference, fix the failing cases, and reveal the song title that unlocks the next mission.
 
-- `POST /analyze-code`
-  - validates correctness
-  - runs hidden tests for each level
-  - computes harmony score from criteria
-  - returns per-layer score state
+[Get started](GUIDE.md) · [Scoring](docs/SCORING.md) · [Create a mission](docs/LEVEL_CREATION.md) · [Architecture](docs/CODIO_Architecture.puml)
 
-This backend is the authoritative scoring source, which keeps evaluation consistent even as the frontend changes.
+## Hear the difference
 
----
+Open **The First Beat** in Python and run this loop.
 
-## Level system
+~~~python
+for i in range(4):
+    print(i)
+~~~
 
-Each challenge includes:
+The drums enter at **35% harmony**. Change the upper bound to 5 and run again. The output now includes 4, the chords and bass join the drums, and the score reaches **100%**. Reveal the title and enter it at Mission Select.
 
-- challenge text and examples
-- starter code for Python/JS
-- expected output
-- hidden tests
-- required structural features
-- password progression metadata
-- layer-specific scoring criteria
+## Current build
 
-This keeps the game progression aligned with the actual challenge difficulty and hidden logic checks.
+| Area | Available today |
+|---|---|
+| Campaign | 21 playable coding missions including three bosses, from loops to graph traversal |
+| Sound | Nine missions with audio. Peak Signal uses three stems plus a visual chord objective. Signal Report adds a fifth stem. |
+| Workspace | Monaco editor, xterm output, hints, keyboard execution and per-language drafts |
+| Progress | Browser-local unlocks, cleared badges, volume and mute settings |
+| Grading | Server-owned examples, additional cases, structural checks, partial credit and explicit completion |
+| Execution | A disposable Linux container for each submitted job, with Python and Node runtimes |
 
----
+**In development.** Twelve missions still have placeholder audio. Temporary song titles use the shared game code `TBD`. Music timing and production deployment safeguards remain open work.
 
-## Local setup
+**Experimental.** The [ML experiment](experiments/ml/README.md) is separate from gameplay. All published missions use deterministic grading.
 
-### Prerequisites
+**Proposed.** [Level Studio](docs/LEVEL-STUDIO.md), a music collection, cloud saves and achievements are future ideas.
 
-- Node.js 18+
-- Python 3.12+
-- npm
-- pip
+## Run locally
 
-### Frontend
+You'll need Python, Node.js with npm, and Docker running Linux containers. Start with the [setup and verification guide](GUIDE.md). After installation, start the API and frontend in separate terminals. Open [Codio](http://127.0.0.1:5173) and keep Docker running for submissions.
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+## How a run works
 
-Open:
+~~~mermaid
+flowchart LR
+    UI[React editor] -->|Code, language, ID| API[FastAPI]
+    JSON[Mission JSON] --> Catalog --> API
+    API --> Grader --> Executor --> Runner[Docker worker]
+    Runner -->|Values and syntax features| Grader
+    Grader -->|Score, feedback and layer progress| UI
+    UI --> Mix[Web Audio and media elements]
+~~~
 
-```text
-http://localhost:5173
-```
+The browser receives a public mission view. The API compares typed results with server-side expectations. Anyone with the repository can inspect the cases and reference solutions. Passwords are a game mechanic, and browser saves are local to the current origin.
 
-### Backend
+## Project map
 
-```bash
-cd frontend/backend/sprint1
-python -m venv venv
-source venv/bin/activate
-pip install fastapi uvicorn scikit-learn joblib numpy
-```
+- [backend](backend/) contains the API, catalog, grader and regression checks.
+- [backend/runner](backend/runner/) contains the isolated execution image.
+- [frontend](frontend/README.md) contains the browser interface and audio controls.
+- [docs](docs/) contains authoring notes, scoring details and the PlantUML sequence diagram.
+- [experiments/ml](experiments/ml/) contains the optional training script.
 
-Train the model if needed:
+## Release considerations
 
-```bash
-python train_model.py
-```
+This alpha is intended for local use. Keep the API on loopback. Public access requires additional execution isolation, abuse controls and operational review.
 
-Run the API:
-
-```bash
-python -m uvicorn main:app --reload
-```
-
-Open:
-
-```text
-http://127.0.0.1:8000
-```
-
----
-
-## Notes
-
-- The active backend is located under `frontend/backend/sprint1`.
-- Audio and static assets live in `frontend/public/`.
-- The project is a prototype game with music-inspired feedback, level progression, and algorithmic challenge logic.
-
----
-
-## License
-
-MIT License
-
----
-
-## Project summary
-
-Codio turns problem-solving into a neon-lit coding challenge. It blends a modern React interface, a FastAPI validation layer, and a harmony-based scoring model to make code practice feel immersive, interactive, and rewarding.
+The earlier README identified the code as MIT. Confirm the intended license and include its full text before distribution. Check attribution and redistribution rights for every recording and stem separately.

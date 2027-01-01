@@ -1,0 +1,66 @@
+@startuml
+title Codio  /  Mission loading and submission
+hide footbox
+skinparam shadowing false
+skinparam backgroundColor #F6FAFC
+skinparam sequence {
+  ArrowColor #087F82
+  ParticipantBackgroundColor #102039
+  ParticipantFontColor #FFFFFF
+  ParticipantBorderColor #102039
+  LifeLineBorderColor #8899AA
+}
+actor Player
+box "Browser" #E0F5F4
+participant "React + Monaco" as UI
+participant "Audio mixer" as Mix
+end box
+box "Local API" #E8EEFA
+participant FastAPI as API
+database "JSON catalog" as Catalog
+participant Grader
+participant Executor
+end box
+box "Disposable container" #F8EDDA
+participant "Python / Node" as Worker
+end box
+
+== Choose a mission ==
+UI -> API : GET /levels
+API -> Catalog : Read published levels in order
+Catalog --> API : Public fields
+API --> UI : Missions, starters and layer metadata
+opt Locked mission
+  Player -> UI : Enter previous song title
+  UI -> API : POST /levels/{id}/unlock
+  API -> Catalog : Look up preceding title
+  API --> UI : Unlock result
+end
+note over UI : Drafts and unlocks use localStorage
+
+== Run code ==
+Player -> UI : Run or Ctrl+Enter
+UI -> API : POST /analyze-code (ID, language, source)
+API -> Catalog : Resolve mission
+API -> Grader : Source and official rules
+alt Empty or unchanged starter
+  Grader --> API : Zero score and edit prompt
+else Edited submission
+  Grader -> Executor : Entry point, source and inputs
+  Executor -> Worker : Start restricted container
+  Worker -> Worker : Analyze syntax and structure
+  loop Each case if syntax is valid
+    Worker -> Worker : Run in a fresh process
+  end
+  Worker --> Executor : Features, values or errors
+  Executor --> Grader : Job result
+  Grader -> Grader : Compare expectations and score
+  Grader --> API : Feedback, layers, completion
+end
+API --> UI : Result or service error
+UI -> Mix : Apply layer progress on graded runs
+Mix --> Player : Available stems and visual objectives
+opt Completed
+  UI --> Player : Reveal title on request
+end
+@enduml
