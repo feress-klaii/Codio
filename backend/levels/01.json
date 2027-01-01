@@ -1,0 +1,158 @@
+{
+  "id": 1,
+  "order": 10,
+  "startAt": 0,
+  "title": "Level — Data Echoes",
+  "locked": true,
+  "challenge": "Complete the formatReport function.\n\nGiven a name (string), age (integer), and score (float), return a formatted report string with the score shown to exactly 2 decimal places.",
+  "examples": [
+    {
+      "input": "formatReport(\"Alice\", 30, 92.5)",
+      "output": "Name: Alice, Age: 30, Score: 92.50"
+    },
+    {
+      "input": "formatReport(\"Bob\", 22, 75)",
+      "output": "Name: Bob, Age: 22, Score: 75.00"
+    },
+    {
+      "input": "formatReport(\"Cy\", 19, 100)",
+      "output": "Name: Cy, Age: 19, Score: 100.00"
+    }
+  ],
+  "description": "Every value has a voice — string, number, decimal. Learn to make them speak in one line.",
+  "type": "complete",
+  "starterCode": "def formatReport(name, age, score):\n    # Complete this function\n    # Return: \"Name: {name}, Age: {age}, Score: {score with 2 decimal places}\"\n    pass\n",
+  "starterCodeJS": "/**\n * @param {string} name\n * @param {number} age\n * @param {number} score\n * @return {string}\n */\nvar formatReport = function(name, age, score) {\n    // Complete this function\n    // Return: \"Name: {name}, Age: {age}, Score: {score with 2 decimal places}\"\n};\n",
+  "songName": "Lone Signal",
+  "requiredFeatures": [
+    "functions",
+    "strings"
+  ],
+  "hint": "Use an f-string in Python (f\"...{value:.2f}\") or toFixed(2) in JavaScript to format the score.",
+  "editorHeight": "380px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 25
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "chords",
+      "weight": 25
+    },
+    {
+      "key": "correct_output",
+      "layer": "bass",
+      "weight": 20
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "melody",
+      "weight": 30
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Clarity",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Precision",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "All tests pass",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/data_echoes_drums.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/data_echoes_chords.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/data_echoes_bass.mp3",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/data_echoes_melody.mp3",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        "Zoe",
+        45,
+        60
+      ],
+      "expected": "Name: Zoe, Age: 45, Score: 60.00"
+    },
+    {
+      "args": [
+        "Max",
+        8,
+        99.99
+      ],
+      "expected": "Name: Max, Age: 8, Score: 99.99"
+    },
+    {
+      "args": [
+        "Ivy",
+        100,
+        0
+      ],
+      "expected": "Name: Ivy, Age: 100, Score: 0.00"
+    }
+  ],
+  "entry": {
+    "python": "formatReport",
+    "javascript": "formatReport"
+  },
+  "publicTests": [
+    {
+      "args": [
+        "Alice",
+        30,
+        92.5
+      ],
+      "expected": "Name: Alice, Age: 30, Score: 92.50"
+    },
+    {
+      "args": [
+        "Bob",
+        22,
+        75
+      ],
+      "expected": "Name: Bob, Age: 22, Score: 75.00"
+    },
+    {
+      "args": [
+        "Cy",
+        19,
+        100
+      ],
+      "expected": "Name: Cy, Age: 19, Score: 100.00"
+    }
+  ],
+  "practiceHint": {
+    "python": "Format the original score with .2f inside the f-string. Converting to int first loses the fraction.",
+    "javascript": "Use score.toFixed(2) in the returned string. Check both decimal digits and punctuation."
+  }
+}

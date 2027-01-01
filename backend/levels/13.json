@@ -1,0 +1,160 @@
+{
+  "id": 13,
+  "order": 130,
+  "startAt": 0,
+  "title": "Level — Stacked Signal",
+  "locked": true,
+  "challenge": "Complete the isBalanced function.\n\nGiven a string of brackets ( ) [ ] { }, return True if every bracket is properly opened and closed in the right order, False otherwise.",
+  "examples": [
+    {
+      "input": "isBalanced(\"()[]{}\")",
+      "output": "True"
+    },
+    {
+      "input": "isBalanced(\"(]\")",
+      "output": "False"
+    },
+    {
+      "input": "isBalanced(\"([{}])\")",
+      "output": "True"
+    }
+  ],
+  "description": "Every signal opened must close in order — nothing left hanging, nothing closed too soon.",
+  "type": "complete",
+  "starterCode": "def isBalanced(s):\n    # Complete this function using a stack (a list works as one)\n    # Return True if all brackets are properly matched, False otherwise\n    pass\n",
+  "starterCodeJS": "function isBalanced(s) {\n    // Complete this function using a stack (an array works as one)\n    // Return true if all brackets are properly matched, false otherwise\n}\n",
+  "songName": "TBD",
+  "requiredFeatures": [
+    "functions",
+    "stacks"
+  ],
+  "hint": "Push opening brackets onto a stack. On a closing bracket, pop the stack and check it matches — if not, or the stack's empty, it's unbalanced.",
+  "editorHeight": "380px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 20
+    },
+    {
+      "key": "conditions",
+      "layer": "chords",
+      "weight": 20
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "bass",
+      "weight": 20
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "melody",
+      "weight": 40
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Logic",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Clarity",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "All tests pass",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/PLACEHOLDER_stacked_signal_drums.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/PLACEHOLDER_stacked_signal_chords.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/PLACEHOLDER_stacked_signal_bass.mp3",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/PLACEHOLDER_stacked_signal_melody.mp3",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "("
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "]"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "(()"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "()()()"
+      ],
+      "expected": true
+    }
+  ],
+  "entry": {
+    "python": "isBalanced",
+    "javascript": "isBalanced"
+  },
+  "publicTests": [
+    {
+      "args": [
+        "()[]{}"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "(]"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "([{}])"
+      ],
+      "expected": true
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": 19,
+  "order": 180,
+  "startAt": 0,
+  "title": "Level — Step Memory",
+  "locked": true,
+  "challenge": "Complete climb.\n\nGiven n stairs, where each step takes 1 or 2 stairs at a time, return the number of distinct ways to reach the top. Use memoization.",
+  "examples": [
+    {
+      "input": "climb(2)",
+      "output": "2"
+    },
+    {
+      "input": "climb(3)",
+      "output": "3"
+    },
+    {
+      "input": "climb(5)",
+      "output": "8"
+    }
+  ],
+  "description": "Some paths repeat themselves. Remember what you've already climbed.",
+  "type": "complete",
+  "starterCode": "def climb(n, memo=None):\n    # Complete this function using memoization\n    # climb(0)=0, climb(1)=1, climb(2)=2\n    memo = memo or {}\n    pass\n",
+  "starterCodeJS": "function climb(n, memo) {\n    // Complete this function using memoization\n    // climb(0)=0, climb(1)=1, climb(2)=2\n    memo = memo || {};\n}\n",
+  "songName": "TBD",
+  "requiredFeatures": [
+    "functions",
+    "dynamic-programming"
+  ],
+  "hint": "climb(n) = climb(n-1) + climb(n-2). Store each result in memo before returning it, and check memo first.",
+  "editorHeight": "380px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 20
+    },
+    {
+      "key": "conditions",
+      "layer": "chords",
+      "weight": 20
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "bass",
+      "weight": 20
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "melody",
+      "weight": 40
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Logic",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Clarity",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "All tests pass",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/PLACEHOLDER_step_memory_drums.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/PLACEHOLDER_step_memory_chords.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/PLACEHOLDER_step_memory_bass.mp3",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/PLACEHOLDER_step_memory_melody.mp3",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": 89
+    }
+  ],
+  "entry": {
+    "python": "climb",
+    "javascript": "climb"
+  },
+  "publicTests": [
+    {
+      "args": [
+        2
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": 8
+    }
+  ]
+}

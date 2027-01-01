@@ -1,0 +1,202 @@
+{
+  "id": 12,
+  "order": 120,
+  "startAt": 0,
+  "title": "Level — Distance Sort",
+  "locked": true,
+  "challenge": "Complete the sortByDistance function.\n\nGiven a list of integers and a target, sort them by absolute distance from target (ascending). On a tie, the smaller value comes first.",
+  "examples": [
+    {
+      "input": "sortByDistance([1,5,3,8], 4)",
+      "output": "3, 5, 1, 8"
+    },
+    {
+      "input": "sortByDistance([10,2,7], 5)",
+      "output": "7, 2, 10"
+    }
+  ],
+  "description": "Not every value is equal — sort them by how close they stand to the signal's center.",
+  "type": "complete",
+  "starterCode": "def sortByDistance(nums, target):\n    # Complete this function\n    # Sort nums by abs(x - target) ascending; ties broken by smaller value first\n    pass\n",
+  "starterCodeJS": "function sortByDistance(nums, target) {\n    // Complete this function\n    // Sort nums by abs(x - target) ascending; ties broken by smaller value first\n}\n",
+  "songName": "TBD",
+  "requiredFeatures": [
+    "functions",
+    "sorting"
+  ],
+  "hint": "Sort using a custom comparator: compare abs(a-target) vs abs(b-target) first, then a vs b if those are equal.",
+  "editorHeight": "380px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 25
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "chords",
+      "weight": 25
+    },
+    {
+      "key": "correct_output",
+      "layer": "bass",
+      "weight": 20
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "melody",
+      "weight": 30
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Clarity",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Precision",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "All tests pass",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/PLACEHOLDER_distance_sort_drums.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/PLACEHOLDER_distance_sort_chords.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/PLACEHOLDER_distance_sort_bass.mp3",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/PLACEHOLDER_distance_sort_melody.mp3",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        [],
+        3
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          -5,
+          5
+        ],
+        0
+      ],
+      "expected": [
+        -5,
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        3
+      ],
+      "expected": [
+        3,
+        2,
+        4,
+        1,
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          100,
+          -100
+        ],
+        0
+      ],
+      "expected": [
+        -100,
+        100
+      ]
+    }
+  ],
+  "entry": {
+    "python": "sortByDistance",
+    "javascript": "sortByDistance"
+  },
+  "publicTests": [
+    {
+      "args": [
+        [
+          1,
+          5,
+          3,
+          8
+        ],
+        4
+      ],
+      "expected": [
+        3,
+        5,
+        1,
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          10,
+          2,
+          7
+        ],
+        5
+      ],
+      "expected": [
+        7,
+        2,
+        10
+      ]
+    }
+  ],
+  "join": ", "
+}

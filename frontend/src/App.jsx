@@ -1,42 +1,27 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Landing from "./pages/Landing";
 import LevelSelect from "./pages/LevelSelect";
 import Level from "./pages/Level";
+import { api } from "./data/levels";
 
-function App() {
-  const [screen, setScreen]             = useState("landing");
-  const [selectedLevel, setSelectedLevel] = useState(null);
-
-  const goToLevel = (level) => {
-    setSelectedLevel(level);
-    setScreen("level");
-  };
-
-  return (
-    <>
-      {screen === "landing" && (
-        <Landing setScreen={setScreen} />
-      )}
-      {screen === "levelselect" && (
-        <LevelSelect
-          setScreen={setScreen}
-          goToLevel={goToLevel}
-        />
-      )}
-      {screen === "level" && selectedLevel !== null && (
-        // key={selectedLevel.id} forces a full remount whenever the level
-        // changes, so component state (code, language, harmony, etc.)
-        // never leaks between levels — even if two levels briefly share
-        // a stale id during a mid-edit, or you jump between levels fast.
-        <Level
-          key={selectedLevel.id}
-          level={selectedLevel}
-          setScreen={setScreen}
-        />
-      )}
-    </>
-  );
+export default function App() {
+  const [screen,setScreen]=useState("landing");
+  const [levels,setLevels]=useState([]);
+  const [selected,select]=useState(null);
+  const [error,setError]=useState(false);
+  useEffect(()=>{
+    const controller=new AbortController();
+    api.get("/levels",{signal:controller.signal}).then(({data})=>setLevels(data))
+      .catch(()=>{if(!controller.signal.aborted) setError(true)});
+    return ()=>controller.abort();
+  },[]);
+  if(screen==="landing") return <Landing setScreen={setScreen} levels={levels}/>;
+  if(!levels.length) return <main style={{padding:"3rem"}} role="status">
+    {error ? "Cannot load Codio missions. Start the P0 API and retry." : "Loading missions…"}
+    {error && <button className="btn" onClick={()=>location.reload()}>RETRY</button>}
+  </main>;
+  if(screen==="level") return <Level key={selected.id} level={selected} orderedLevels={levels} setScreen={setScreen}/>;
+  return <LevelSelect setScreen={setScreen} orderedLevels={levels}
+    goToLevel={l=>{select(l);setScreen("level")}}/>;
 }
-
-export default App;

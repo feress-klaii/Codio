@@ -1,0 +1,151 @@
+{
+  "id": 16,
+  "order": 160,
+  "startAt": 0,
+  "title": "Level — Graph Pulse",
+  "locked": true,
+  "challenge": "Complete bfs.\n\nGiven a graph as an adjacency dict/object (node -> list of neighbors) and a start node, return the BFS visit order as a list/array.",
+  "examples": [
+    {
+      "input": "bfs({a:[\"b\",\"c\"],b:[\"d\"],c:[\"d\"],d:[]}, \"a\")",
+      "output": "a,b,c,d"
+    }
+  ],
+  "description": "One pulse ripples outward, node by node, never doubling back.",
+  "type": "complete",
+  "starterCode": "def bfs(g, start):\n    # Complete this function using BFS (queue-based)\n    # g is a dict: node -> list of neighbor nodes\n    pass\n",
+  "starterCodeJS": "function bfs(g, start) {\n    // Complete this function using BFS (queue-based)\n    // g is an object: node -> array of neighbor nodes\n}\n",
+  "songName": "TBD",
+  "requiredFeatures": [
+    "functions",
+    "graphs"
+  ],
+  "hint": "Use a queue: start with [start], pop from the front, visit it, push any unvisited neighbors to the back.",
+  "editorHeight": "380px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 25
+    },
+    {
+      "key": "loops",
+      "layer": "chords",
+      "weight": 25
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "bass",
+      "weight": 20
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "melody",
+      "weight": 30
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Iteration",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Clarity",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "All tests pass",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/PLACEHOLDER_graph_pulse_drums.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/PLACEHOLDER_graph_pulse_chords.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/PLACEHOLDER_graph_pulse_bass.mp3",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/PLACEHOLDER_graph_pulse_melody.mp3",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        {
+          "a": [
+            "b"
+          ],
+          "b": [
+            "a"
+          ]
+        },
+        "a"
+      ],
+      "expected": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "entry": {
+    "python": "bfs",
+    "javascript": "bfs"
+  },
+  "publicTests": [
+    {
+      "args": [
+        {
+          "a": [
+            "b",
+            "c"
+          ],
+          "b": [
+            "d"
+          ],
+          "c": [
+            "d"
+          ],
+          "d": []
+        },
+        "a"
+      ],
+      "expected": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "args": [
+        {
+          "x": []
+        },
+        "x"
+      ],
+      "expected": [
+        "x"
+      ]
+    }
+  ],
+  "join": ","
+}

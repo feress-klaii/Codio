@@ -1,0 +1,199 @@
+{
+  "id": 11,
+  "order": 110,
+  "startAt": 0,
+  "title": "Level — Binary Trace",
+  "locked": true,
+  "challenge": "Complete the binarySearch function.\n\nGiven a sorted list of integers and a target, return the target's index using binary search. Return -1 if not found.",
+  "examples": [
+    {
+      "input": "binarySearch([1,3,5,7,9], 5)",
+      "output": "2"
+    },
+    {
+      "input": "binarySearch([1,3,5,7,9], 1)",
+      "output": "0"
+    },
+    {
+      "input": "binarySearch([1,3,5,7,9], 4)",
+      "output": "-1"
+    }
+  ],
+  "description": "Don't scan every signal — cut the search in half each time until the trace locks on.",
+  "type": "complete",
+  "starterCode": "def binarySearch(nums, target):\n    # Complete this function using binary search (not a linear loop)\n    # Return the index of target, or -1 if not found\n    pass\n",
+  "starterCodeJS": "function binarySearch(nums, target) {\n    // Complete this function using binary search (not a linear loop)\n    // Return the index of target, or -1 if not found\n}\n",
+  "songName": "TBD",
+  "requiredFeatures": [
+    "functions",
+    "searching"
+  ],
+  "hint": "Keep low/high pointers. Check the middle element: if it's too small, search the right half; too big, search the left half.",
+  "editorHeight": "380px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 20
+    },
+    {
+      "key": "loops",
+      "layer": "chords",
+      "weight": 20
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "bass",
+      "weight": 20
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "melody",
+      "weight": 40
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Iteration",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Clarity",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "All tests pass",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/PLACEHOLDER_binary_trace_drums.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/PLACEHOLDER_binary_trace_chords.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/PLACEHOLDER_binary_trace_bass.mp3",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/PLACEHOLDER_binary_trace_melody.mp3",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        9
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [],
+        5
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        2
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        3
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        8
+      ],
+      "expected": 7
+    }
+  ],
+  "entry": {
+    "python": "binarySearch",
+    "javascript": "binarySearch"
+  },
+  "publicTests": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        5
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        4
+      ],
+      "expected": -1
+    }
+  ]
+}
