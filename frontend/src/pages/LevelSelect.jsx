@@ -1,28 +1,32 @@
+import "./PlayPanels.css";
 import React, { useState } from "react";
-import { orderedLevels } from "../data/levels";
+import { api, readLocal, saveLocal } from "../data/levels";
 import "./LevelSelect.css";
 
-// Level 0 (tutorial) is always accessible.
-// All other levels require a password every session — never saved.
-const ALWAYS_UNLOCKED_IDS = [0];
-
-function LevelSelect({ setScreen, goToLevel }) {
+function LevelSelect({ setScreen, goToLevel, orderedLevels }) {
   const [passwordInputs, setPasswordInputs] = useState({});
-  const [errors, setErrors]                 = useState({});
-  const [sessionUnlocked, setSessionUnlocked] = useState([...ALWAYS_UNLOCKED_IDS]);
-  const [justUnlocked, setJustUnlocked]     = useState(null);
+  const [errors, setErrors] = useState({});
+  const [sessionUnlocked, setSessionUnlocked] = useState(() => {
+    const saved = readLocal('unlocked', []);
+    return orderedLevels.filter((l,i)=>!i || saved.includes(l.id)).map(l=>l.id);
+  });
+  const [justUnlocked, setJustUnlocked] = useState(null);
 
-  const handlePasswordSubmit = (level) => {
-    const input    = (passwordInputs[level.id] || "").trim().toUpperCase();
-    const expected = (level.password || "").trim().toUpperCase();
-
-    if (input === expected) {
-      setSessionUnlocked((prev) => [...new Set([...prev, level.id])]);
+  const handlePasswordSubmit = async (level) => {
+    try {
+      const {data}=await api.post('/levels/'+level.id+'/unlock',{password:passwordInputs[level.id] || ''});
+      if (!data.unlocked) {
+        setErrors(old=>({...old,[level.id]:"ACCESS DENIED — INVALID PASSWORD"}));
+        return;
+      }
+      const ids=[...new Set([...readLocal('unlocked',[]),...sessionUnlocked,level.id])];
+      saveLocal('unlocked',ids);
+      setSessionUnlocked(ids);
       setJustUnlocked(level.id);
-      setErrors((prev) => ({ ...prev, [level.id]: "" }));
-      setTimeout(() => setJustUnlocked(null), 2000);
-    } else {
-      setErrors((prev) => ({ ...prev, [level.id]: "ACCESS DENIED — INVALID PASSWORD" }));
+      setErrors(old=>({...old,[level.id]:""}));
+      setTimeout(()=>setJustUnlocked(null),2000);
+    } catch {
+      setErrors(old=>({...old,[level.id]:"UNLOCK SERVICE UNAVAILABLE"}));
     }
   };
 
@@ -70,6 +74,7 @@ function LevelSelect({ setScreen, goToLevel }) {
                     <h3 className="level-name">
                       {level.isBoss && <span className="boss-badge">⚡ BOSS</span>}
                       {level.title}
+                      {readLocal("cleared."+level.id,false) && <span className="p1-cleared">✓ CLEARED</span>}
                     </h3>
                     <p className="level-desc">{level.description}</p>
                     {isUnlocked && (

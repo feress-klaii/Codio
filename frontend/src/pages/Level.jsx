@@ -1,21 +1,19 @@
 import React, { useState, useRef, useEffect } from "react";
 import Editor from "@monaco-editor/react";
-import axios from "axios";
-import { levels, orderedLevels } from "../data/levels";
-import { mockRunCode } from "../utils/Mockrunner";
+import { api, readLocal, saveLocal } from "../data/levels";
 import XTerminal from "../components/XTerminal";
 import "./Level.css";
+import "./PlayPanels.css";
+import { useMixer } from "./useMixer";
+import { MixerPanel, Attempt } from "./PlayPanels";
 
-// 🔧 SET TO true TO USE MOCK (no backend), false TO USE REAL BACKEND
-const USE_MOCK = false;
+const playable = stem => stem && !stem.visualOnly && !stem.src.includes("PLACEHOLDER");
 
-const LAYER_DELAYS   = { drums: 0.6, chords: 0.9, bass: 0.4, melody: 1.2 };
 const BROKEN_OFFSETS = { drums: 0.8, chords: 1.4, bass: 0.6, melody: 1.9 };
 const BROKEN_VOLUMES = { drums: 0.3, chords: 0.25, bass: 0.2, melody: 0.15 };
 
 const MAX_ENTRY_DELAY = 2.2; // seconds — how late a badly-synced layer can join in
 
-const getLayerDelay   = (key, index) => LAYER_DELAYS[key]   ?? (0.4 + index * 0.3);
 const getBrokenOffset = (key, index) => BROKEN_OFFSETS[key] ?? (0.6 + index * 0.4);
 const getBrokenVolume = (key, index) => BROKEN_VOLUMES[key] ?? Math.max(0.12, 0.3 - index * 0.03);
 
@@ -26,9 +24,6 @@ const LANGUAGES = [
   { key: "javascript", label: "JavaScript", monacoLang: "javascript" },
 ];
 
-// Starter code and layer display now live entirely in levels.js.
-// This keeps Level.jsx generic — adding a new level never requires
-// touching this file, only adding an entry to levels.js.
 const getStarterCode = (level, lang) => {
   if (lang === "javascript") return level.starterCodeJS || "// Write your code here\n";
   return level.starterCode || "# Write your code here\n";
@@ -47,8 +42,38 @@ function makeDistortionCurve(amount) {
   return curve;
 }
 
-function Level({ level, setScreen }) {
-  const [code, setCode]                   = useState(() => getStarterCode(level, "python"));
+function Level({ level, setScreen, orderedLevels }) {
+  const draft = lang => 'draft.'+level.id+'.'+lang;
+  const [songName,setSongName]=useState("");
+  const mixer = useMixer();
+  const {register,unregister,setGain,status} = mixer;
+  const [result,setResult]=useState(null);
+  const reward=useRef(null);
+  const request=useRef(null);
+  const victory=useRef(null);
+  const flashTimer=useRef(null);
+  const reveal=useRef(null);
+  const cancelAttempt=()=>{
+    request.current?.abort();
+    request.current=null;
+    clearTimeout(victory.current);
+    clearTimeout(flashTimer.current);
+    clearInterval(reveal.current);
+    setLoading(false);
+    setResult(null);
+    setFlash(false);
+    setCompleted(false);
+    setSongRevealed(false);
+    setRevealedText("");
+  };
+  useEffect(()=>()=> {
+    request.current?.abort();
+    clearTimeout(victory.current);
+    clearTimeout(flashTimer.current);
+    clearInterval(reveal.current);
+  },[]);
+
+  const [code, setCode]                   = useState(() => readLocal(draft("python"),getStarterCode(level, "python")));
   const [language, setLanguage]           = useState("python");
   const [langDropdownOpen, setLangOpen]   = useState(false);
   const [loading, setLoading]             = useState(false);
@@ -79,22 +104,24 @@ function Level({ level, setScreen }) {
   // ── Web Audio API graph for distortion ──
   const audioCtxRef   = useRef(null);
   const fxNodesRef     = useRef({}); // key -> { source, cleanGain, distGain, waveshaper, filter }
+  const fades = useRef(new Map());
   const entryTimersRef = useRef({}); // key -> setTimeout id, for staggered entrances
 
   // ── Start-point helpers ──
   // Priority: layer.start -> level.startAt -> 0   (seconds)
   const startFor = (key) => level.layers[key]?.start ?? level.startAt ?? 0;
   const seekTo = (audio, t) => {
+    t = Math.max(0, t);
     const d = audio.duration;
     audio.currentTime = Number.isFinite(d) && d > 0 ? t % d : t;
   };
 
   // Dev tool: play all stems from the typed second to find the right startAt
   const auditionStart = () => {
-    stopAll();
+    stopPlayback();
     Object.values(refAudioRefs.current).forEach(a => {
       seekTo(a, Number(devStart) || 0);
-      a.play().catch(() => {});
+      a.begin();
     });
     setRefPlaying(true);
   };
@@ -112,12 +139,16 @@ function Level({ level, setScreen }) {
     const ctx = audioCtxRef.current;
 
     layerKeys.forEach((key) => {
+      if (!playable(level.layers[key])) return;
       const src = level.layers[key].src;
 
       // Live layer — routed through distortion graph
-      const live = new Audio(src);
+      const live = new Audio();
+      live.preload = "none";
+      register(live,key,0);
+      live.src = src;
       live.loop = true;
-      live.volume = 1; // overall volume now controlled by gain nodes below
+
       live.crossOrigin = "anonymous";
       audioRefs.current[key] = live;
 
@@ -153,25 +184,48 @@ function Level({ level, setScreen }) {
       }
 
       // Broken reference layer — plain, no distortion needed (already chaotic via offset)
-      const broken = new Audio(src);
-      broken.loop = true; broken.volume = 0;
+      const broken = new Audio();
+      broken.preload = "none";
+      register(broken,key,0);
+      broken.src = src;
+      broken.loop = true;
       brokenRefs.current[key] = broken;
 
       // Perfect reference — plain, full volume
-      const ref = new Audio(src);
-      ref.loop = true; ref.volume = 1;
+      const ref = new Audio();
+      ref.preload = "none";
+      register(ref,key,1);
+      ref.src = src;
+      ref.loop = true;
       refAudioRefs.current[key] = ref;
+      // Keep an optional nonzero loop cue after the initial seek.
+      const cue = level.layers[key].start ?? level.startAt ?? 0;
+      if (cue > 0) {
+        for (const track of [live, broken, ref]) {
+          track.loop = false;
+          track.onended = () => {
+            track.currentTime = cue % track.duration;
+            track.begin();
+          };
+        }
+      }
     });
 
+    const fadeTimers = fades.current;
     return () => {
+      fadeTimers.forEach(clearInterval);
+      fadeTimers.clear();
       Object.values(entryTimersRef.current).forEach(id => clearTimeout(id));
       entryTimersRef.current = {};
       [audioRefs, brokenRefs, refAudioRefs].forEach(group => {
-        Object.values(group.current).forEach(a => { a.pause(); a.src = ""; });
+        Object.values(group.current).forEach(unregister);
+        group.current = {};
       });
       fxNodesRef.current = {};
+      ctx.close().catch(()=>{});
+      audioCtxRef.current=null;
     };
-  }, [level]);
+  }, [level, register, unregister]);
 
   // ── Ctrl+Enter ──
   const runCodeRef = useRef(null);
@@ -209,8 +263,9 @@ function Level({ level, setScreen }) {
 
   // ── Language switch ──
   const switchLanguage = (lang) => {
+    cancelAttempt();
     setLanguage(lang);
-    setCode(getStarterCode(level, lang));
+    setCode(readLocal(draft(lang),getStarterCode(level,lang)));
     setLangOpen(false);
     stopAll();
     clearErrorHighlight();
@@ -219,7 +274,8 @@ function Level({ level, setScreen }) {
 
   // ── Reference track ──
   const playRef = () => {
-    Object.entries(refAudioRefs.current).forEach(([key, a]) => { seekTo(a, startFor(key)); a.play().catch(() => {}); });
+    stopPlayback();
+    Object.entries(refAudioRefs.current).forEach(([key, a]) => { seekTo(a, startFor(key)); a.begin(); });
     setRefPlaying(true);
   };
   const stopRef = () => {
@@ -229,10 +285,11 @@ function Level({ level, setScreen }) {
 
   // ── Broken track ──
   const playBroken = () => {
+    stopPlayback();
      Object.entries(brokenRefs.current).forEach(([key, audio], index) => {
-      audio.volume      = getBrokenVolume(key, index);
+      setGain(audio, getBrokenVolume(key, index));
       seekTo(audio, startFor(key) + getBrokenOffset(key, index));
-      audio.play().catch(() => {});
+      audio.begin();
     });
     setBrokenPlaying(true);
   };
@@ -242,7 +299,9 @@ function Level({ level, setScreen }) {
   };
 
   // ── Stop all ──
-  const stopAll = () => {
+  const stopPlayback = () => {
+    fades.current.forEach(clearInterval);
+    fades.current.clear();
     Object.values(entryTimersRef.current).forEach(id => clearTimeout(id));
     entryTimersRef.current = {};
     Object.values(audioRefs.current).forEach(a => { a.pause(); a.currentTime = 0; });
@@ -255,13 +314,18 @@ function Level({ level, setScreen }) {
           .map(k => [k, { active: false, synced: false, volume: 0 }])
       )
     );
+  };
+  const stopAll = () => {
+    stopPlayback();
     setHarmonyScore(0);
   };
 
   // ── Full reset ──
   const resetLevel = () => {
-    setCode(getStarterCode(level, "python"));
-    setLanguage("python");
+    if (!window.confirm("Reset this language to the starter code?")) return;
+    cancelAttempt();
+    saveLocal(draft(language),null);
+    setCode(getStarterCode(level, language));
     stopAll();
     setCompleted(false);
     setSongRevealed(false);
@@ -274,8 +338,8 @@ function Level({ level, setScreen }) {
 
   // ── Fade in (overall element volume) ──
   const fadeIn = (audio, targetVolume, duration = 500) => {
-    audio.volume = 0;
-    audio.play().catch(() => {});
+    setGain(audio, 0);
+    audio.begin();
     if (audioCtxRef.current?.state === "suspended") {
       audioCtxRef.current.resume().catch(() => {});
     }
@@ -285,9 +349,10 @@ function Level({ level, setScreen }) {
     let current = 0;
     const timer = setInterval(() => {
       current += step;
-      audio.volume = Math.min(current, targetVolume);
-      if (current >= targetVolume) clearInterval(timer);
+      setGain(audio, Math.min(current, targetVolume));
+      if (current >= targetVolume) { clearInterval(timer); fades.current.delete(audio); }
     }, interval);
+    fades.current.set(audio,timer);
   };
 
   // ── Ramp a gain node smoothly (avoids clicks/pops) ──
@@ -322,7 +387,7 @@ function Level({ level, setScreen }) {
     rampGain(fx.distGain, distortionMix, 0.6);
   };
 
-  // ── Apply ML layers ──
+  // ── Apply graded layers ──
   // Combines two desync effects, both driven by the same per-layer syncScore:
   //   phaseDelay  → WHERE in the loop the layer starts (out of phase, like it's mid-beat)
   //   entryDelay  → WHEN the layer starts playing at all (joins in late, like it wasn't ready)
@@ -336,12 +401,15 @@ function Level({ level, setScreen }) {
     Object.values(entryTimersRef.current).forEach(id => clearTimeout(id));
     entryTimersRef.current = {};
 
-    Object.entries(layers).forEach(([key, data], index) => {
+    Object.entries(layers).forEach(([key, data]) => {
       const audio = audioRefs.current[key];
-      if (!audio) return;
+      if (!audio) {
+        newStates[key] = {active:false, synced:data.synced, volume:data.progress};
+        return;
+      }
 
-      if (data.weight > 0) {
-        const syncScore  = data.synced ? 1.0 : data.weight;
+      if (data.progress > 0) {
+        const syncScore  = data.synced ? 1.0 : data.progress;
         const phaseDelay = (1 - syncScore) * MAX_PHASE_DELAY;   // seconds, position in loop
         const entryDelay = (1 - syncScore) * MAX_ENTRY_DELAY;   // seconds, wall-clock join time
 
@@ -350,11 +418,11 @@ function Level({ level, setScreen }) {
         seekTo(audio, startFor(key) + phaseDelay);
 
         entryTimersRef.current[key] = setTimeout(() => {
-          fadeIn(audio, 0.85);
-          setLayerDistortion(key, { active: true, synced: data.synced, weight: data.weight });
+          fadeIn(audio, 0.35 + 0.5 * data.progress);
+          setLayerDistortion(key, { active: true, synced: data.synced, weight: data.progress });
         }, entryDelay * 1000);
 
-        newStates[key] = { active: true, synced: data.synced, volume: data.weight };
+        newStates[key] = { active: true, synced: data.synced, volume: data.progress };
       } else {
         audio.pause(); audio.currentTime = 0;
         setLayerDistortion(key, { active: false, synced: false, weight: 0 });
@@ -370,66 +438,12 @@ function Level({ level, setScreen }) {
     setHarmonyScore(Math.round(harmony_score));
   };
 
-  // ── Mock fallback ──
-  const applyMockLayers = (analysis) => {
-    const { loops, conditions, function_presence, syntax_error, correct_output } = analysis;
-    let layers, score = 0;
-
-    if (level.id === 0) {
-      const dw = Math.min(loops, 1);
-      const cw = syntax_error ? 0 : 1;
-      const bw = correct_output ? 1 : 0;
-      layers = {
-        drums:  { weight: dw, synced: dw > 0 && correct_output },
-        chords: { weight: cw, synced: cw > 0 && correct_output },
-        bass:   { weight: bw, synced: bw > 0 },
-        melody: { weight: 0,  synced: false },
-      };
-      if (dw > 0) score += layers.drums.synced  ? 35 : 20;
-      if (cw > 0) score += layers.chords.synced ? 35 : 20;
-      if (bw > 0) score += 30;
-    } else if (level.id === 2) {
-      const dw = Math.min(loops, 1);
-      const cw = Math.min(conditions, 1);
-      const bw = syntax_error ? 0 : 1;
-      const mw = correct_output ? 1 : 0;
-      layers = {
-        drums:  { weight: dw, synced: dw > 0 && correct_output },
-        chords: { weight: cw, synced: cw > 0 && correct_output },
-        bass:   { weight: bw, synced: bw > 0 && correct_output },
-        melody: { weight: mw, synced: correct_output },
-      };
-      if (dw > 0) score += layers.drums.synced  ? 25 : 12;
-      if (cw > 0) score += layers.chords.synced ? 25 : 12;
-      if (bw > 0) score += layers.bass.synced   ? 20 : 10;
-      if (mw > 0) score += 30;
-    } else {
-      const dw = correct_output ? 1 : 0;
-      const cw = Math.min(conditions, 1);
-      const bw = function_presence ? 1 : 0;
-      const mw = syntax_error ? 0 : 1;
-      layers = {
-        drums:  { weight: dw, synced: correct_output },
-        chords: { weight: cw, synced: cw > 0 && correct_output },
-        bass:   { weight: bw, synced: bw > 0 && correct_output },
-        melody: { weight: mw, synced: mw > 0 && correct_output },
-      };
-      if (dw > 0) score += layers.drums.synced  ? 30 : 15;
-      if (cw > 0) score += layers.chords.synced ? 25 : 12;
-      if (bw > 0) score += layers.bass.synced   ? 25 : 12;
-      if (mw > 0) score += layers.melody.synced ? 20 : 10;
-    }
-
-    applyMusicLayers(layers, Math.min(100, score));
-    return Math.min(100, score);
-  };
-
   // ── Typewriter reveal ──
   const typewriterReveal = (text) => {
     setSongRevealed(true);
     setRevealedText("");
     let i = 0;
-    const timer = setInterval(() => {
+    const timer = reveal.current = setInterval(() => {
       setRevealedText(text.slice(0, i + 1));
       i++;
       if (i >= text.length) clearInterval(timer);
@@ -447,92 +461,63 @@ function Level({ level, setScreen }) {
 
   // ── Run code ──
   const runCode = async () => {
-    if (audioCtxRef.current?.state === "suspended") {
-      audioCtxRef.current.resume().catch(() => {});
-    }
-    stopBroken();
+    if (request.current) return;
+    cancelAttempt();
+    victory.current=null;
+    const controller=new AbortController();
+    request.current=controller;
+    audioCtxRef.current?.resume().catch(()=>{});
     stopAll();
     setLoading(true);
-    setCompleted(false);
-    setSongRevealed(false);
-    setRevealedText("");
     clearErrorHighlight();
     termRef.current?.writeLoading();
-    await new Promise(r => setTimeout(r, 600));
-
     try {
-      let correctOutput = false;
-      let syntaxError   = false;
-      let finalScore    = 0;
-
-      if (USE_MOCK) {
-        const result = mockRunCode(code, level.expectedOutput);
-        syntaxError   = result.analysis.syntax_error;
-        correctOutput = result.analysis.correct_output && !syntaxError;
-        finalScore    = applyMockLayers(result.analysis);
-        termRef.current?.writeOutput(result.output,
-          syntaxError ? "error" : correctOutput ? "success" : "wrong");
-        if (!syntaxError && !correctOutput)
-          termRef.current?.writeHint(`Expected output:\n${level.expectedOutput}`);
-
-      } else {
-        const expectedOut = language === "javascript"
-          ? (level.expectedOutputJS || level.expectedOutput)
-          : level.expectedOutput;
-
-        const res = await axios.post("http://127.0.0.1:8000/analyze-code", {
-          code,
-          language,
-          level_id:            level.id,
-          expected_output:     expectedOut,
-          loops_required:      level.requiredFeatures.includes("loops")      ? 1 : 0,
-          conditions_required: level.requiredFeatures.includes("conditions") ? 1 : 0,
-          functions_required:  level.requiredFeatures.includes("functions")  ? 1 : 0,
-          test_runner:         "",
-        });
-
-        const data    = res.data;
-        syntaxError   = data.analysis.syntax_error;
-        correctOutput = data.analysis.correct_output && !syntaxError;
-        finalScore    = data.harmony_score;
-
-        applyMusicLayers(data.layers, data.harmony_score);
-
-        const outputMode = syntaxError ? "error"
-          : data.output.includes("SecurityError") ? "error"
-          : correctOutput ? "success" : "wrong";
-
-        termRef.current?.writeOutput(data.output, outputMode);
-
-        if (data.analysis?.error_line) {
-          highlightErrorLine(data.analysis.error_line);
-          termRef.current?.writeErrorLine(data.analysis.error_line);
-        } else if (!syntaxError && !correctOutput) {
-          termRef.current?.writeHint(`Expected output:\n${expectedOut}`);
-        }
-      }
-
-      if (correctOutput && Math.round(finalScore) === 100) {
-        setTimeout(() => {
+      const {data}=await api.post("/analyze-code",
+        {code,language,level_id:level.id},{signal:controller.signal});
+      if (controller.signal.aborted) return;
+      stopPlayback();
+      setResult(data);
+      applyMusicLayers(data.layers,data.harmony_score);
+      const message=data.output===data.feedback ? data.output : data.output+"\n\n"+data.feedback;
+      termRef.current?.writeOutput(message.replaceAll(String.fromCharCode(27),""),
+        data.completed ? "success" : data.tests ? "wrong" : "error");
+      if (data.error_line) highlightErrorLine(data.error_line);
+      if (data.completed) {
+        saveLocal("cleared."+level.id,true);
+        setSongName(data.songName);
+        victory.current=setTimeout(()=>{
           setFlash(true);
-          setTimeout(() => setFlash(false), 800);
           setCompleted(true);
-        }, 1200);
+          flashTimer.current=setTimeout(()=>setFlash(false),800);
+        },1200);
       }
-
-    } catch (err) {
-      termRef.current?.writeOutput("ERROR: Could not connect to backend.\nMake sure the server is running.", "error");
-      console.error(err);
+    } catch(e) {
+      if(!controller.signal.aborted) {
+        const detail=e.response?.data?.detail;
+        termRef.current?.writeOutput(typeof detail==="string" ? detail :
+          e.response?.status===422 ? "Invalid submission. Check code size and language." :
+          "Cannot reach Codio. Check the P0 API and Docker.","error");
+      }
     } finally {
-      setLoading(false);
+      if(request.current===controller) {
+        request.current=null;
+        setLoading(false);
+      }
     }
   };
+
+  useEffect(() => {
+    if (completed) reward.current?.scrollIntoView({block:"nearest"});
+  }, [completed, revealedText]);
 
   const currentLang   = LANGUAGES.find(l => l.key === language);
   const displayIndex  = orderedLevels.findIndex(l => l.id === level.id);
   const nextLevel     = orderedLevels[displayIndex + 1] || null;
   const layerKeys     = Object.keys(level.layers).filter(k => level.layers[k] !== null);
 
+  const available = layerKeys.filter(k=>playable(level.layers[k]));
+  const noAudio = available.length===0;
+  const allFailed = available.length>0 && available.every(k=>status[k]==="failed");
   // Layer labels/descriptions come straight from levels.js now —
   // no per-level id branching needed here anymore.
   const LAYER_DISPLAY = level.layerDisplay || {
@@ -610,7 +595,7 @@ function Level({ level, setScreen }) {
           <div className="editor-wrapper">
             <div className="editor-label">
               <span>[ CODE_EDITOR.{language === "python" ? "py" : "js"} ]</span>
-              {USE_MOCK && <span style={{ color: "var(--accent-purple)", marginLeft: "12px" }}>⚠ MOCK</span>}
+
               <div className="lang-dropdown-wrapper">
                 <button className="lang-dropdown-btn" onClick={() => setLangOpen(v => !v)}>
                   {currentLang.label} <span className="lang-arrow">{langDropdownOpen ? "▲" : "▼"}</span>
@@ -634,7 +619,15 @@ function Level({ level, setScreen }) {
               language={currentLang.monacoLang}
               theme="vs-dark"
               value={code}
-              onChange={v => setCode(v || "")}
+              onChange={v => {
+                if((v || "")===code) return;
+                if(request.current || victory.current || completed) {
+                  cancelAttempt();
+                  stopAll();
+                }
+                saveLocal(draft(language),v || "");
+                setCode(v || "");
+              }}
               onMount={(editor) => { editorRef.current = editor; }}
               options={{
                 fontSize: 14,
@@ -679,6 +672,7 @@ function Level({ level, setScreen }) {
             </button>
           </div>
 
+          <Attempt result={result} level={level} language={language}/>
           {/* TERMINAL */}
           <div className="terminal-wrapper corner-accent">
             <div className="terminal-label">[ OUTPUT ]</div>
@@ -689,21 +683,22 @@ function Level({ level, setScreen }) {
         {/* RIGHT PANEL */}
         <div className="level-right">
 
+          <MixerPanel mixer={mixer} keysAvailable={available} total={layerKeys.length} retry={playRef}/>
           {/* REFERENCE TRACK */}
           <div className="reference-panel corner-accent">
             <div className="reference-label">[ REFERENCE_TRACK ]</div>
-            <p className="reference-desc">This is what 100% harmony sounds like.<br />Make your code match it.</p>
+            <p className="reference-desc">{noAudio ? "Audio coming soon. You can still solve the mission." : "Listen to the target mix, then compare your run."}</p>
             <div className="reference-layers">
               {layerKeys.map(key => {
                 const cfg = LAYER_DISPLAY[key];
                 return (
                   <div key={key} className="reference-layer-row" style={{ "--layer-color": cfg.color }}>
                     <div className="ref-dot" />
-                    <span className="ref-layer-name">{cfg.label}</span>
+                    <span className="ref-layer-name">{cfg.label}{!available.includes(key) ? " · VISUAL ONLY" : ""}</span>
                     <div className="ref-wave">
                       {[...Array(5)].map((_, i) => (
                         <span key={i}
-                          className={"wave-bar " + (refPlaying ? "" : "wave-paused")}
+                          className={"wave-bar " + (refPlaying && status[key]==="playing" ? "" : "wave-paused")}
                           style={{ animationDelay: i * 0.1 + "s" }}
                         />
                       ))}
@@ -716,9 +711,9 @@ function Level({ level, setScreen }) {
               className={"btn " + (refPlaying ? "" : "btn-green")}
               style={{ width: "100%", marginTop: "12px",
                 ...(refPlaying && { borderColor: "var(--accent-pink)", color: "var(--accent-pink)" }) }}
-              onClick={refPlaying ? stopRef : playRef}
+              disabled={noAudio} onClick={refPlaying && !allFailed ? stopRef : playRef}
             >
-              {refPlaying ? "⏹ STOP REFERENCE" : "▶ PLAY REFERENCE"}
+              {refPlaying && !allFailed ? "⏹ STOP REFERENCE" : "▶ PLAY REFERENCE"}
             </button>
           </div>
 
@@ -726,11 +721,11 @@ function Level({ level, setScreen }) {
           <div className="music-panel corner-accent">
             <div className="music-panel-label">[ LIVE_ENGINE ]</div>
             <p className="reference-desc" style={{ fontSize: "12px", marginBottom: "8px" }}>
-              Starts broken. Fix it with your code.
+              {noAudio ? "Follow the visual objectives below." : "Starts broken. Fix it with your code."}
             </p>
             <div className="layers-list">
               {layerKeys.map(key => {
-                const state = layerStates[key];
+                const state = !available.includes(key) && result?.layers?.[key] ? {active:false, synced:result.layers[key].synced, volume:result.layers[key].progress} : layerStates[key];
                 const cfg   = LAYER_DISPLAY[key];
                 return (
                   <div key={key}
@@ -741,7 +736,10 @@ function Level({ level, setScreen }) {
                     <div className="layer-info">
                       <span className="layer-name">{cfg.label}</span>
                       <span className="layer-desc">
-                        {brokenPlaying && !state.active ? "⚡ BROKEN"
+                        {!available.includes(key) ? (result?.layers[key]?.synced ? "✓ VISUAL ONLY" : "VISUAL ONLY")
+                          : status[key]==="failed" ? "AUDIO UNAVAILABLE"
+                          : status[key]==="loading" ? "LOADING…"
+                          : brokenPlaying && !state.active ? "⚡ BROKEN"
                           : state.active ? (state.synced ? "✓ IN SYNC" : "⚠ DRIFTING")
                           : cfg.desc}
                       </span>
@@ -770,20 +768,20 @@ function Level({ level, setScreen }) {
                 className={`btn ${brokenPlaying ? "" : "btn-purple"}`}
                 style={{ flex: 1,
                   ...(brokenPlaying && { borderColor: "var(--accent-pink)", color: "var(--accent-pink)" }) }}
-                onClick={brokenPlaying ? stopBroken : playBroken}
+                disabled={noAudio} onClick={brokenPlaying && !allFailed ? stopBroken : playBroken}
               >
-                {brokenPlaying ? "⏹ STOP" : "▶ PLAY"}
+                {brokenPlaying && !allFailed ? "⏹ STOP" : "▶ PLAY"}
               </button>
               <button className="btn"
                 style={{ flex: 1, borderColor: "var(--text-muted)", color: "var(--text-muted)" }}
-                onClick={stopAll}
+                onClick={stopPlayback}
               >
                 STOP ALL
               </button>
             </div>
           </div>
 
-          {import.meta.env.DEV && (
+          {import.meta.env.DEV && !noAudio && (
             <div className="music-panel corner-accent">
               <div className="music-panel-label">[ DEV: START POINT ]</div>
               <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
@@ -791,41 +789,39 @@ function Level({ level, setScreen }) {
                   onChange={e => setDevStart(e.target.value)}
                   style={{ width: "80px" }} />
                 <span className="reference-desc">sec</span>
-                <button className="btn" onClick={auditionStart}>▶ AUDITION</button>
+                <button className="btn" disabled={noAudio} onClick={auditionStart}>▶ AUDITION</button>
               </div>
-              <p className="reference-desc">Paste into levels.js: startAt: {devStart || 0},</p>
+              <p className="reference-desc">Set mission JSON field startAt: {devStart || 0},</p>
             </div>
           )}
 
           {/* SONG REVEAL */}
           {completed && (
-           <div className={`song-reveal corner-accent ${level.isBoss ? "boss-reveal" : ""}`}>
+           <div ref={reward} className={`song-reveal corner-accent ${level.isBoss ? "boss-reveal" : ""}`}>
                <div className="song-reveal-label">
                 {level.isBoss ? "⚡ SYSTEM STABILIZED" : "[ LEVEL COMPLETE ]"}
               </div>
               <div className="song-reveal-score">HARMONY: {harmonyScore}%</div>
               {!songRevealed ? (
                 <>
-                  <p className="song-reveal-desc">Your code sang perfectly.<br />The song has been unlocked.</p>
-                  <button className="btn btn-green" onClick={() => typewriterReveal(level.songName)}>
-                    REVEAL SONG NAME
+                  <p className="song-reveal-desc">{level.isBoss ? "Boss cleared. Every test passed." : "Every objective complete."}<br />{songName==="TBD" ? "Temporary unlock code ready." : "Song unlocked."}</p>
+                  <button className="btn btn-green" onClick={() => typewriterReveal(songName)}>
+                    {songName==="TBD" ? "REVEAL TEST CODE" : "REVEAL SONG NAME"}
                   </button>
                 </>
               ) : (
                 <>
-                  <p className="song-name-label">SONG NAME (PASSWORD)</p>
+                  <p className="song-name-label">{songName==="TBD" ? "TEMPORARY CODE" : "SONG NAME (PASSWORD)"}</p>
                   <div className="song-name-display">
                     {revealedText}<span className="cursor-blink">_</span>
                   </div>
-                  {revealedText === level.songName && (
+                  {revealedText === songName && (
                     <>
-                      <p className="song-name-hint">Use this as the password for the next level.</p>
-                      {nextLevel && (
-                        <button className="btn btn-purple"
+                      <p className="song-name-hint">{nextLevel ? "Use this password for "+nextLevel.title+"." : "All missions reached. Return to mission select to replay."}</p>
+                      <button className="btn btn-purple"
                           onClick={() => { stopAll(); setScreen("levelselect"); }}>
                           GO TO LEVEL SELECT →
                         </button>
-                      )}
                     </>
                   )}
                 </>

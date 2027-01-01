@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from "react";
 import "./Landing.css";
 
-function Landing({ setScreen }) {
+function Landing({ setScreen, levels }) {
+  const withAudio = levels.filter(l => Object.values(l.layers).some(s =>
+    s?.src && !s.visualOnly && !s.src.includes("PLACEHOLDER")
+  )).length;
   const [typed, setTyped] = useState("");
   const fullText = "Learn to code. Hear the difference.";
 
@@ -58,7 +61,7 @@ function Landing({ setScreen }) {
         <div className="landing-footer">
           <span>[ CODIO PLATFORM ]</span>
           <span>[ EDUCATIONAL SYSTEM ]</span>
-          <span>[ 8 LEVELS ACTIVE ]</span>
+          <span>[ {levels.length ? levels.length+" MISSIONS · "+withAudio+" WITH AUDIO" : "LOADING MISSIONS"} ]</span>
         </div>
       </div>
     </div>

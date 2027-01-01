@@ -1,0 +1,22 @@
+.p1-mixer,.p1-attempt {
+  background: var(--bg-panel);
+  border:1px solid var(--border-color);
+  padding:12px 14px;
+  font: 12px/1.55 var(--font-mono);
+  color:var(--text-primary,#dbeafe);
+  flex-shrink:0;
+}
+.p1-mixer {border-color:rgba(0,245,255,.24)}
+.p1-row {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px}
+.p1-row label,.p1-row strong {color:var(--accent-cyan);letter-spacing:1px}
+.p1-mixer input {width:100%; margin:10px 0 0; accent-color:var(--accent-cyan);cursor:pointer}
+.p1-mixer button,.p1-attempt summary {font:inherit;color:var(--accent-green);cursor:pointer}
+.p1-mixer button {background:transparent; border:1px solid currentColor; padding:3px 9px;letter-spacing:1px}
+.p1-mixer button[aria-pressed=true],.p1-mixer p {color:#ffc88a}
+.p1-attempt p,.p1-mixer p,.p1-attempt details {margin:6px 0 0}
+.p1-attempt {border-left:2px solid var(--accent-cyan)}
+.level-right > * {flex-shrink:0}
+.level-right button:disabled {opacity:.45;cursor:not-allowed}
+.p1-cleared {color:var(--accent-green); font:11px var(--font-mono); letter-spacing:1px; margin-left:10px}
+.p1-mixer button:focus-visible,.p1-mixer input:focus-visible,.p1-attempt summary:focus-visible {outline:2px solid white;outline-offset:3px}
+.song-name-display {overflow-wrap:anywhere}
