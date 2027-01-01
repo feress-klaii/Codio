@@ -20,4 +20,3 @@ try {
 } catch(e) {
   console.log(JSON.stringify({error:e.message,line:e.loc?.line}));
 }
-
