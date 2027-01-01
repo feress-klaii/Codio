@@ -1,0 +1,155 @@
+{
+  "id": 18,
+  "order": 170,
+  "startAt": 0,
+  "title": "Level — Pair Match",
+  "locked": true,
+  "challenge": "Complete twoSum.\n\nGiven a list of integers and a target, return the indices [i,j] of the two numbers that add up to target. Return [] if none found.",
+  "examples": [
+    {
+      "input": "twoSum([2,7,11,15], 9)",
+      "output": "0,1"
+    },
+    {
+      "input": "twoSum([3,2,4], 6)",
+      "output": "1,2"
+    }
+  ],
+  "description": "Two signals, one sum. Find the pair before scanning twice.",
+  "type": "complete",
+  "starterCode": "def twoSum(nums, target):\n    # Complete this function using a dict for O(n) lookup\n    # Return [i, j] (indices) or [] if no pair found\n    pass\n",
+  "starterCodeJS": "function twoSum(nums, target) {\n    // Complete this function using an object for O(n) lookup\n    // Return [i, j] (indices) or [] if no pair found\n}\n",
+  "songName": "TBD",
+  "requiredFeatures": [
+    "functions",
+    "hashmaps"
+  ],
+  "hint": "As you loop, store each number's index in a dict. Before storing, check if (target - current) is already in the dict.",
+  "editorHeight": "380px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 20
+    },
+    {
+      "key": "conditions",
+      "layer": "chords",
+      "weight": 20
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "bass",
+      "weight": 20
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "melody",
+      "weight": 40
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Logic",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Clarity",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "All tests pass",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/PLACEHOLDER_pair_match_drums.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/PLACEHOLDER_pair_match_chords.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/PLACEHOLDER_pair_match_bass.mp3",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/PLACEHOLDER_pair_match_melody.mp3",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        [
+          1,
+          1
+        ],
+        2
+      ],
+      "expected": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        10
+      ],
+      "expected": []
+    }
+  ],
+  "entry": {
+    "python": "twoSum",
+    "javascript": "twoSum"
+  },
+  "publicTests": [
+    {
+      "args": [
+        [
+          2,
+          7,
+          11,
+          15
+        ],
+        9
+      ],
+      "expected": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          2,
+          4
+        ],
+        6
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    }
+  ],
+  "join": ","
+}

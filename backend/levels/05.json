@@ -1,0 +1,214 @@
+{
+  "id": 5,
+  "order": 50,
+  "startAt": 0,
+  "title": "Level — Signal Memory",
+  "locked": true,
+  "challenge": "Complete the uniqueValues function.\n\nGiven a list of integers, return a new list containing only the first occurrence of each value, in their original order. Remove all later duplicates.",
+  "examples": [
+    {
+      "input": "uniqueValues([1, 2, 2, 3, 1, 4])",
+      "output": "1, 2, 3, 4"
+    },
+    {
+      "input": "uniqueValues([5, 5, 5])",
+      "output": "5"
+    },
+    {
+      "input": "uniqueValues([])",
+      "output": "(empty)"
+    }
+  ],
+  "description": "A signal doesn't need to repeat to be heard. Remember what's already played — let only the new through.",
+  "type": "complete",
+  "starterCode": "def uniqueValues(nums):\n    # Complete this function\n    # Return a NEW list with only the FIRST occurrence of each value,\n    # preserving order. Remove later duplicates.\n    pass\n",
+  "starterCodeJS": "/**\n * @param {number[]} nums\n * @return {number[]}\n */\nvar uniqueValues = function(nums) {\n    // Complete this function\n    // Return a NEW array with only the FIRST occurrence of each value,\n    // preserving order. Remove later duplicates.\n};\n",
+  "songName": "Galactic Transit",
+  "requiredFeatures": [
+    "functions",
+    "sets"
+  ],
+  "hint": "Try using a set (Python: set(), JS: new Set()) to track which values you've already seen while looping through the list.",
+  "editorHeight": "380px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 25
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "chords",
+      "weight": 25
+    },
+    {
+      "key": "correct_output",
+      "layer": "bass",
+      "weight": 20
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "melody",
+      "weight": 30
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Clarity",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Precision",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "SAMPLE",
+      "desc": "All tests pass",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/signal_memory_drums.m4a",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/signal_memory_chords.m4a",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/signal_memory_bass.m4a",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/signal_memory_sample.m4a",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        [
+          9,
+          9,
+          8,
+          7,
+          8,
+          9
+        ]
+      ],
+      "expected": [
+        9,
+        8,
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          -1,
+          -1,
+          2
+        ]
+      ],
+      "expected": [
+        0,
+        -1,
+        2
+      ]
+    }
+  ],
+  "entry": {
+    "python": "uniqueValues",
+    "javascript": "uniqueValues"
+  },
+  "publicTests": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          2,
+          3,
+          1,
+          4
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          5,
+          5
+        ]
+      ],
+      "expected": [
+        5
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ],
+  "join": ", ",
+  "practiceHint": {
+    "both": "Walk the original list once. Record each first occurrence in order, even when values repeat later."
+  }
+}

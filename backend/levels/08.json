@@ -1,0 +1,225 @@
+{
+  "id": 8,
+  "order": 80,
+  "startAt": 0,
+  "isBoss": true,
+  "title": "BOSS — Signal Report",
+  "locked": true,
+  "challenge": "Complete filterValid, groupByType, and processSignals.\n\nGiven a list of sensor readings ({type, value}), drop invalid readings (value <= 0), group the rest by type, then return a string of each type's average value (2 decimals), sorted alphabetically: \"type1: X.XX, type2: Y.YY\"",
+  "examples": [
+    {
+      "input": "[{\"type\":\"audio\",\"value\":4},{\"type\":\"audio\",\"value\":5},{\"type\":\"video\",\"value\":2}]",
+      "output": "audio: 4.50, video: 2.00"
+    },
+    {
+      "input": "[{\"type\":\"audio\",\"value\":-1},{\"type\":\"video\",\"value\":3}]",
+      "output": "video: 3.00"
+    }
+  ],
+  "description": "Three signals, one report. Filter the noise, group the truth, and speak it in order.",
+  "type": "complete",
+  "starterCode": "def filterValid(readings):\n    # Drop readings with value <= 0\n    pass\n \ndef groupByType(readings):\n    # Group readings into a dict: type -> [values]\n    pass\n \ndef processSignals(readings):\n    # Use the two helpers above (or your own approach).\n    # Return \"type1: avg1.2f, type2: avg2.2f\", sorted alphabetically by type.\n    pass\n",
+  "starterCodeJS": "function filterValid(readings) {\n    // Drop readings with value <= 0\n}\nfunction groupByType(readings) {\n    // Group readings into an object: type -> [values]\n}\nfunction processSignals(readings) {\n    // Use the two helpers above (or your own approach).\n    // Return \"type1: avg1.2f, type2: avg2.2f\", sorted alphabetically by type.\n}\n",
+  "songName": "TBD",
+  "requiredFeatures": [
+    "functions",
+    "conditions",
+    "dictionaries"
+  ],
+  "hint": "filterValid uses a condition. groupByType uses a dict/object. processSignals sorts the keys, computes each average, and joins the formatted parts with ', '.",
+  "editorHeight": "440px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 15
+    },
+    {
+      "key": "conditions",
+      "layer": "chords",
+      "weight": 15
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "bass",
+      "weight": 15
+    },
+    {
+      "key": "correct_output",
+      "layer": "melody",
+      "weight": 25
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "lead",
+      "weight": 30
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Logic",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Clarity",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "Correctness",
+      "color": "var(--accent-green)"
+    },
+    "lead": {
+      "label": "LEAD",
+      "desc": "All tests pass",
+      "color": "#ffd166"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/Ninajirachi_-_Fuck_My_Computer_Official_Video_drums.m4a",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/Ninajirachi_-_Fuck_My_Computer_Official_Video_guitar.m4a",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/Ninajirachi_-_Fuck_My_Computer_Official_Video_bass.m4a",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/Ninajirachi_-_Fuck_My_Computer_Official_Video_other.m4a",
+      "broken": true
+    },
+    "lead": {
+      "src": "/audio/Ninajirachi_-_Fuck_My_Computer_Official_Video_vocals.m4a",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        [
+          {
+            "type": "audio",
+            "value": 4
+          },
+          {
+            "type": "audio",
+            "value": 5
+          },
+          {
+            "type": "video",
+            "value": 2
+          }
+        ]
+      ],
+      "expected": "audio: 4.50, video: 2.00"
+    },
+    {
+      "args": [
+        [
+          {
+            "type": "audio",
+            "value": -1
+          },
+          {
+            "type": "video",
+            "value": 3
+          }
+        ]
+      ],
+      "expected": "video: 3.00"
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        [
+          {
+            "type": "z",
+            "value": 10
+          },
+          {
+            "type": "a",
+            "value": 20
+          }
+        ]
+      ],
+      "expected": "a: 20.00, z: 10.00"
+    },
+    {
+      "args": [
+        [
+          {
+            "type": "x",
+            "value": 0
+          },
+          {
+            "type": "x",
+            "value": 6
+          }
+        ]
+      ],
+      "expected": "x: 6.00"
+    }
+  ],
+  "entry": {
+    "python": "processSignals",
+    "javascript": "processSignals"
+  },
+  "publicTests": [
+    {
+      "args": [
+        [
+          {
+            "type": "audio",
+            "value": 4
+          },
+          {
+            "type": "audio",
+            "value": 5
+          },
+          {
+            "type": "video",
+            "value": 2
+          }
+        ]
+      ],
+      "expected": "audio: 4.50, video: 2.00"
+    },
+    {
+      "args": [
+        [
+          {
+            "type": "audio",
+            "value": -1
+          },
+          {
+            "type": "video",
+            "value": 3
+          }
+        ]
+      ],
+      "expected": "video: 3.00"
+    }
+  ],
+  "practiceHint": {
+    "both": "Check the stages separately. Drop zero and negative readings before grouping, then sort the labels and format each mean to two decimals."
+  }
+}

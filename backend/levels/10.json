@@ -1,0 +1,154 @@
+{
+  "id": 10,
+  "order": 100,
+  "startAt": 0,
+  "title": "Level — Compressed Wave",
+  "locked": true,
+  "challenge": "Complete the compress function.\n\nGiven a string, run-length-encode it: each character followed by its consecutive repeat count, e.g. 'aaabbc' -> 'a3b2c1'.",
+  "examples": [
+    {
+      "input": "compress(\"aaabbc\")",
+      "output": "a3b2c1"
+    },
+    {
+      "input": "compress(\"abc\")",
+      "output": "a1b1c1"
+    },
+    {
+      "input": "compress(\"\")",
+      "output": "(empty)"
+    }
+  ],
+  "description": "Every repeated beat can be folded into one count. Compress the wave without losing its shape.",
+  "type": "complete",
+  "starterCode": "def compress(s):\n    # Complete this function\n    # Return the run-length-encoded string: each char + its consecutive count\n    pass\n",
+  "starterCodeJS": "function compress(s) {\n    // Complete this function\n    // Return the run-length-encoded string: each char + its consecutive count\n}\n",
+  "songName": "TBD",
+  "requiredFeatures": [
+    "functions",
+    "strings"
+  ],
+  "hint": "Walk through the string, counting how many times each character repeats in a row before it changes.",
+  "editorHeight": "380px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 25
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "chords",
+      "weight": 25
+    },
+    {
+      "key": "correct_output",
+      "layer": "bass",
+      "weight": 20
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "melody",
+      "weight": 30
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Clarity",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Precision",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "All tests pass",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/PLACEHOLDER_compressed_wave_drums.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/PLACEHOLDER_compressed_wave_chords.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/PLACEHOLDER_compressed_wave_bass.mp3",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/PLACEHOLDER_compressed_wave_melody.mp3",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        "aabbaa"
+      ],
+      "expected": "a2b2a2"
+    },
+    {
+      "args": [
+        "zzzzz"
+      ],
+      "expected": "z5"
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "expected": "x1"
+    },
+    {
+      "args": [
+        "aabbbccccd"
+      ],
+      "expected": "a2b3c4d1"
+    },
+    {
+      "args": [
+        "ababab"
+      ],
+      "expected": "a1b1a1b1a1b1"
+    }
+  ],
+  "entry": {
+    "python": "compress",
+    "javascript": "compress"
+  },
+  "publicTests": [
+    {
+      "args": [
+        "aaabbc"
+      ],
+      "expected": "a3b2c1"
+    },
+    {
+      "args": [
+        "abc"
+      ],
+      "expected": "a1b1c1"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": ""
+    }
+  ]
+}

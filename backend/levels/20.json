@@ -1,0 +1,179 @@
+{
+  "id": 20,
+  "order": 190,
+  "startAt": 0,
+  "isBoss": true,
+  "title": "FINAL BOSS — Network Core",
+  "locked": true,
+  "challenge": "Complete buildDistances, findFarthest, and networkSummary.\n\nGiven a graph (node -> list of neighbors) and a start node:\n1. buildDistances: return a dict of shortest hop-count from start to every reachable node (BFS).\n2. findFarthest: given that dict, return the alphabetically-first node among those with the MAX distance.\n3. networkSummary: combine both — return \"farthest: X, hops: Y\".",
+  "examples": [
+    {
+      "input": "networkSummary({a:[\"b\",\"c\"],b:[\"d\"],c:[\"d\",\"e\"],d:[],e:[\"f\"],f:[]}, \"a\")",
+      "output": "farthest: f, hops: 3"
+    },
+    {
+      "input": "networkSummary({x:[]}, \"x\")",
+      "output": "farthest: x, hops: 0"
+    }
+  ],
+  "description": "The whole network answers to one question: how far does the signal truly reach, and who stands at the edge of it?",
+  "type": "complete",
+  "starterCode": "def buildDistances(g, start):\n    # BFS: return dict {node: shortest_hop_count_from_start}\n    pass\n\ndef findFarthest(distances):\n    # Return the alphabetically-first node among those at max distance\n    pass\n\ndef networkSummary(g, start):\n    # Combine the two above. Return \"farthest: X, hops: Y\"\n    pass\n",
+  "starterCodeJS": "function buildDistances(g, start) {\n    // BFS: return object {node: shortest_hop_count_from_start}\n}\nfunction findFarthest(distances) {\n    // Return the alphabetically-first node among those at max distance\n}\nfunction networkSummary(g, start) {\n    // Combine the two above. Return \"farthest: X, hops: Y\"\n}\n",
+  "songName": "TBD",
+  "requiredFeatures": [
+    "functions",
+    "graphs",
+    "conditions"
+  ],
+  "hint": "buildDistances is plain BFS tracking hop count per node. findFarthest just needs the max value, then the smallest key among ties. networkSummary wires them together with an f-string/template literal.",
+  "editorHeight": "480px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 15
+    },
+    {
+      "key": "conditions",
+      "layer": "chords",
+      "weight": 15
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "bass",
+      "weight": 15
+    },
+    {
+      "key": "correct_output",
+      "layer": "melody",
+      "weight": 25
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "lead",
+      "weight": 30
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Logic",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Clarity",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "Correctness",
+      "color": "var(--accent-green)"
+    },
+    "lead": {
+      "label": "LEAD",
+      "desc": "All tests pass",
+      "color": "#ffd166"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/PLACEHOLDER_finalboss_drums.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/PLACEHOLDER_finalboss_chords.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/PLACEHOLDER_finalboss_bass.mp3",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/PLACEHOLDER_finalboss_melody.mp3",
+      "broken": true
+    },
+    "lead": {
+      "src": "/audio/PLACEHOLDER_finalboss_lead.mp3",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        {
+          "a": [
+            "b"
+          ],
+          "b": [
+            "a"
+          ]
+        },
+        "a"
+      ],
+      "expected": "farthest: b, hops: 1"
+    },
+    {
+      "args": [
+        {
+          "a": [
+            "b",
+            "c"
+          ],
+          "b": [],
+          "c": []
+        },
+        "a"
+      ],
+      "expected": "farthest: b, hops: 1"
+    }
+  ],
+  "entry": {
+    "python": "networkSummary",
+    "javascript": "networkSummary"
+  },
+  "publicTests": [
+    {
+      "args": [
+        {
+          "a": [
+            "b",
+            "c"
+          ],
+          "b": [
+            "d"
+          ],
+          "c": [
+            "d",
+            "e"
+          ],
+          "d": [],
+          "e": [
+            "f"
+          ],
+          "f": []
+        },
+        "a"
+      ],
+      "expected": "farthest: f, hops: 3"
+    },
+    {
+      "args": [
+        {
+          "x": []
+        },
+        "x"
+      ],
+      "expected": "farthest: x, hops: 0"
+    }
+  ]
+}

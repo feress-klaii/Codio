@@ -1,0 +1,159 @@
+{
+  "id": 15,
+  "order": 150,
+  "startAt": 0,
+  "title": "Level — Tree Echo",
+  "locked": true,
+  "challenge": "Complete inorder.\n\nGiven a binary tree as nested objects ({val,left,right}, or null), return its in-order traversal values as a list/array.",
+  "examples": [
+    {
+      "input": "{val:2,left:{val:1},right:{val:3}}",
+      "output": "1,2,3"
+    }
+  ],
+  "description": "Left. Root. Right. The tree speaks in order, one branch at a time.",
+  "type": "complete",
+  "starterCode": "def inorder(t):\n    # Complete this function (recursive)\n    # t is a dict {'val':..,'left':..,'right':..} or None\n    pass\n",
+  "starterCodeJS": "function inorder(t) {\n    // Complete this function (recursive)\n    // t is {val, left, right} or null\n}\n",
+  "songName": "TBD",
+  "requiredFeatures": [
+    "functions",
+    "trees"
+  ],
+  "hint": "Recurse left, add current val, recurse right. Base case: empty/null tree returns [].",
+  "editorHeight": "380px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 25
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "chords",
+      "weight": 25
+    },
+    {
+      "key": "correct_output",
+      "layer": "bass",
+      "weight": 20
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "melody",
+      "weight": 30
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Clarity",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Precision",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "All tests pass",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/PLACEHOLDER_tree_echo_drums.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/PLACEHOLDER_tree_echo_chords.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/PLACEHOLDER_tree_echo_bass.mp3",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/PLACEHOLDER_tree_echo_melody.mp3",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        null
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        {
+          "val": 9
+        }
+      ],
+      "expected": [
+        9
+      ]
+    }
+  ],
+  "entry": {
+    "python": "inorder",
+    "javascript": "inorder"
+  },
+  "publicTests": [
+    {
+      "args": [
+        {
+          "val": 2,
+          "left": {
+            "val": 1
+          },
+          "right": {
+            "val": 3
+          }
+        }
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        {
+          "val": 5,
+          "left": {
+            "val": 3,
+            "left": {
+              "val": 1
+            },
+            "right": {
+              "val": 4
+            }
+          },
+          "right": {
+            "val": 8
+          }
+        }
+      ],
+      "expected": [
+        1,
+        3,
+        4,
+        5,
+        8
+      ]
+    }
+  ],
+  "join": ","
+}

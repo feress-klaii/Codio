@@ -1,0 +1,208 @@
+{
+  "id": 4,
+  "order": 40,
+  "startAt": 0,
+  "title": "Level — Positive Squares",
+  "locked": true,
+  "challenge": "Complete the filterSquares function.\n\nGiven a list of integers, return a new list containing the square of each positive number, in the same order. Skip zero and negative numbers entirely.",
+  "examples": [
+    {
+      "input": "filterSquares([1, -2, 3, 0, -4, 5])",
+      "output": "1, 9, 25"
+    },
+    {
+      "input": "filterSquares([-1, -2, -3])",
+      "output": "(empty)"
+    },
+    {
+      "input": "filterSquares([2, 4, 6])",
+      "output": "4, 16, 36"
+    }
+  ],
+  "description": "Not every value in the stream deserves to echo. Keep only what's positive — then let it resonate, squared.",
+  "type": "complete",
+  "starterCode": "def filterSquares(nums):\n    # Complete this function\n    # Return a NEW list with the square of each POSITIVE number in nums,\n    # preserving order. Skip zero and negative numbers.\n    pass\n",
+  "starterCodeJS": "/**\n * @param {number[]} nums\n * @return {number[]}\n */\nvar filterSquares = function(nums) {\n    // Complete this function\n    // Return a NEW array with the square of each POSITIVE number in nums,\n    // preserving order. Skip zero and negative numbers.\n};\n",
+  "songName": "Memory Leak",
+  "requiredFeatures": [
+    "functions",
+    "lists"
+  ],
+  "hint": "Build a new empty list, loop through nums, and only append the square if the number is greater than 0.",
+  "editorHeight": "380px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 25
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "chords",
+      "weight": 25
+    },
+    {
+      "key": "correct_output",
+      "layer": "bass",
+      "weight": 20
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "melody",
+      "weight": 30
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Clarity",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Precision",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "All tests pass",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/positive_squares_drums.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/positive_square_chords.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/positive_squares_bass.mp3",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/positive_squares_melody.mp3",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        [
+          3,
+          -3,
+          0,
+          9
+        ]
+      ],
+      "expected": [
+        9,
+        81
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          -5,
+          -10
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          7
+        ]
+      ],
+      "expected": [
+        49
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected": [
+        1,
+        4,
+        9,
+        16,
+        25
+      ]
+    }
+  ],
+  "entry": {
+    "python": "filterSquares",
+    "javascript": "filterSquares"
+  },
+  "publicTests": [
+    {
+      "args": [
+        [
+          1,
+          -2,
+          3,
+          0,
+          -4,
+          5
+        ]
+      ],
+      "expected": [
+        1,
+        9,
+        25
+      ]
+    },
+    {
+      "args": [
+        [
+          -1,
+          -2,
+          -3
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "expected": [
+        4,
+        16,
+        36
+      ]
+    }
+  ],
+  "join": ", ",
+  "practiceHint": {
+    "both": "Filter before squaring. What should happen to zero and negative numbers?"
+  }
+}

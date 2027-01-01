@@ -1,0 +1,173 @@
+{
+  "id": 14,
+  "order": 140,
+  "startAt": 0,
+  "isBoss": true,
+  "title": "BOSS — Signal Depth",
+  "locked": true,
+  "challenge": "Complete isBalanced, maxDepth (recursive), and rankSignals.\n\nGiven a list of strings made of only '(' and ')', keep only the balanced ones, then sort them by nesting depth (deepest first). On a tie, sort alphabetically. Return them comma-joined.\n\nUse direct recursion in a named function.",
+  "examples": [
+    {
+      "input": "rankSignals([\"(())\",\"()()\",\"((()))\",\"(\"])",
+      "output": "((())), (()), ()()"
+    },
+    {
+      "input": "rankSignals([\"()\", \"(())\", \"()()\"])",
+      "output": "(()), (), ()()"
+    }
+  ],
+  "description": "Not every signal survives the stack. Of those that do, only depth decides who leads.",
+  "type": "complete",
+  "starterCode": "def isBalanced(s):\n    # Stack/counter-based: return True if parentheses are balanced\n    pass\n\ndef maxDepth(s, i=0, depth=0, best=0):\n    # RECURSIVE: return the deepest nesting level reached in s\n    pass\n\ndef rankSignals(strings):\n    # Keep only balanced strings, sort by maxDepth descending (ties: alphabetical)\n    # Return them comma-joined: \"a, b, c\"\n    pass\n",
+  "starterCodeJS": "function isBalanced(s) {\n    // Stack/counter-based: return true if parentheses are balanced\n}\n\nfunction maxDepth(s, i, depth, best) {\n    // RECURSIVE: return the deepest nesting level reached in s\n    i = i || 0; depth = depth || 0; best = best || 0;\n}\n\nfunction rankSignals(strings) {\n    // Keep only balanced strings, sort by maxDepth descending (ties: alphabetical)\n    // Return them comma-joined: \"a, b, c\"\n}\n",
+  "songName": "TBD",
+  "requiredFeatures": [
+    "functions",
+    "recursion",
+    "stacks"
+  ],
+  "hint": "isBalanced: track an open-count, never let it go negative, end at zero. maxDepth: recurse one character at a time, tracking current depth and the best seen so far.",
+  "editorHeight": "460px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 15
+    },
+    {
+      "key": "conditions",
+      "layer": "chords",
+      "weight": 15
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "bass",
+      "weight": 15
+    },
+    {
+      "key": "correct_output",
+      "layer": "melody",
+      "weight": 25
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "lead",
+      "weight": 30
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Logic",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Clarity",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "Correctness",
+      "color": "var(--accent-green)"
+    },
+    "lead": {
+      "label": "LEAD",
+      "desc": "All tests pass",
+      "color": "#ffd166"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/PLACEHOLDER_boss2_drums.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/PLACEHOLDER_boss2_chords.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/PLACEHOLDER_boss2_bass.mp3",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/PLACEHOLDER_boss2_melody.mp3",
+      "broken": true
+    },
+    "lead": {
+      "src": "/audio/PLACEHOLDER_boss2_lead.mp3",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "recursion",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        []
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        [
+          "(((())))",
+          "((()))",
+          "(())"
+        ]
+      ],
+      "expected": "(((()))), ((())), (())"
+    },
+    {
+      "args": [
+        [
+          "()",
+          ")("
+        ]
+      ],
+      "expected": "()"
+    },
+    {
+      "args": [
+        [
+          "(())",
+          "()(())"
+        ]
+      ],
+      "expected": "(()), ()(())"
+    }
+  ],
+  "entry": {
+    "python": "rankSignals",
+    "javascript": "rankSignals"
+  },
+  "publicTests": [
+    {
+      "args": [
+        [
+          "(())",
+          "()()",
+          "((()))",
+          "("
+        ]
+      ],
+      "expected": "((())), (()), ()()"
+    },
+    {
+      "args": [
+        [
+          "()",
+          "(())",
+          "()()"
+        ]
+      ],
+      "expected": "(()), (), ()()"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "id": 6,
+  "order": 60,
+  "startAt": 0,
+  "title": "Level — Loudest Voice",
+  "locked": true,
+  "challenge": "Complete the mostFrequent function.\n\nGiven a list of integers, return the value that appears most often. If there's a tie, return the SMALLEST tied value.",
+  "examples": [
+    {
+      "input": "mostFrequent([1, 3, 2, 3, 4, 3])",
+      "output": "3"
+    },
+    {
+      "input": "mostFrequent([5, 5, 1, 1, 2])",
+      "output": "1"
+    },
+    {
+      "input": "mostFrequent([7])",
+      "output": "7"
+    }
+  ],
+  "description": "Some signals repeat more than others. Find the one that speaks loudest — and when two tie, let the quieter one lead.",
+  "type": "complete",
+  "starterCode": "def mostFrequent(nums):\n    # Complete this function\n    # Return the value that appears most often in nums.\n    # If there's a tie, return the SMALLEST tied value.\n    pass\n",
+  "starterCodeJS": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar mostFrequent = function(nums) {\n    // Complete this function\n    // Return the value that appears most often in nums.\n    // If there's a tie, return the SMALLEST tied value.\n};\n",
+  "songName": "Synthetic Breath",
+  "requiredFeatures": [
+    "functions",
+    "dictionaries"
+  ],
+  "hint": "Try using a dictionary (Python: {}) or object (JS: {}) to count how many times each number appears, then find the key with the highest count.",
+  "editorHeight": "380px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 25
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "chords",
+      "weight": 25
+    },
+    {
+      "key": "correct_output",
+      "layer": "bass",
+      "weight": 20
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "melody",
+      "weight": 30
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Clarity",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Precision",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "All tests pass",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/loudest_voice_drums.m4a",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/loudest_voice_chords.m4a",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/loudest_voice_bass.m4a",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/loudest_voice_melody.m4a",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        [
+          4,
+          4,
+          4,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          9
+        ]
+      ],
+      "expected": 9
+    },
+    {
+      "args": [
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          -1,
+          -1,
+          -2,
+          -3,
+          -3
+        ]
+      ],
+      "expected": -3
+    },
+    {
+      "args": [
+        [
+          0,
+          1,
+          0,
+          1,
+          2
+        ]
+      ],
+      "expected": 0
+    }
+  ],
+  "entry": {
+    "python": "mostFrequent",
+    "javascript": "mostFrequent"
+  },
+  "publicTests": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          2,
+          3,
+          4,
+          3
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          5,
+          5,
+          1,
+          1,
+          2
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          7
+        ]
+      ],
+      "expected": 7
+    }
+  ],
+  "practiceHint": {
+    "both": "Count occurrences first. If counts tie, compare the values numerically, including negatives."
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "id": 9,
+  "order": 90,
+  "startAt": 0,
+  "title": "Level — Echo Chamber",
+  "locked": true,
+  "challenge": "Complete the fib function.\n\nGiven a non-negative integer n, return the nth Fibonacci number (fib(0)=0, fib(1)=1) using recursion.\n\nUse direct recursion in a named function.",
+  "examples": [
+    {
+      "input": "fib(0)",
+      "output": "0"
+    },
+    {
+      "input": "fib(5)",
+      "output": "5"
+    },
+    {
+      "input": "fib(7)",
+      "output": "13"
+    }
+  ],
+  "description": "Some echoes call back to smaller echoes, until silence answers first.",
+  "type": "complete",
+  "starterCode": "def fib(n):\n    # Complete this function using recursion\n    # fib(0) = 0, fib(1) = 1\n    pass\n",
+  "starterCodeJS": "function fib(n) {\n    // Complete this function using recursion\n    // fib(0) = 0, fib(1) = 1\n}\n",
+  "songName": "TBD",
+  "requiredFeatures": [
+    "functions",
+    "recursion"
+  ],
+  "hint": "Base case: if n is 0 or 1, return n. Otherwise, return fib(n-1) + fib(n-2).",
+  "editorHeight": "380px",
+  "criteria": [
+    {
+      "key": "functions",
+      "layer": "drums",
+      "weight": 25
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "chords",
+      "weight": 25
+    },
+    {
+      "key": "correct_output",
+      "layer": "bass",
+      "weight": 20
+    },
+    {
+      "key": "all_hidden_passed",
+      "layer": "melody",
+      "weight": 30
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Structure",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Clarity",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Precision",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "All tests pass",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/PLACEHOLDER_echo_chamber_drums.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/PLACEHOLDER_echo_chamber_chords.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/PLACEHOLDER_echo_chamber_bass.mp3",
+      "broken": true
+    },
+    "melody": {
+      "src": "/audio/PLACEHOLDER_echo_chamber_melody.mp3",
+      "broken": true
+    }
+  },
+  "status": "published",
+  "concept": "recursion",
+  "mode": "function",
+  "hiddenTests": [
+    {
+      "args": [
+        2
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        6
+      ],
+      "expected": 8
+    },
+    {
+      "args": [
+        8
+      ],
+      "expected": 21
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": 55
+    }
+  ],
+  "entry": {
+    "python": "fib",
+    "javascript": "fib"
+  },
+  "publicTests": [
+    {
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": 13
+    }
+  ]
+}

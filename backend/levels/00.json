@@ -1,0 +1,85 @@
+{
+  "id": 0,
+  "order": 0,
+  "startAt": 0,
+  "title": "Level 0 — The First Beat",
+  "locked": false,
+  "challenge": "Write a loop that prints numbers from 0 to 4.",
+  "examples": [],
+  "description": "Your first mission. Make the machine count. Make it feel the rhythm.",
+  "type": "write",
+  "starterCode": "# Write your code here\n",
+  "starterCodeJS": "// Write your code here\n",
+  "expectedOutput": "0\n1\n2\n3\n4",
+  "expectedOutputJS": "0\n1\n2\n3\n4",
+  "songName": "THE BEGINNING",
+  "requiredFeatures": [
+    "loops"
+  ],
+  "hint": "Try using a for loop with range(). In JavaScript, try a for loop starting at 0.",
+  "editorHeight": "360px",
+  "criteria": [
+    {
+      "key": "loops",
+      "layer": "drums",
+      "weight": 35
+    },
+    {
+      "key": "no_syntax_error",
+      "layer": "chords",
+      "weight": 35
+    },
+    {
+      "key": "correct_output",
+      "layer": "bass",
+      "weight": 30
+    }
+  ],
+  "layerDisplay": {
+    "drums": {
+      "label": "DRUMS",
+      "desc": "Rhythm",
+      "color": "var(--accent-cyan)"
+    },
+    "chords": {
+      "label": "CHORDS",
+      "desc": "Clarity",
+      "color": "var(--accent-purple)"
+    },
+    "bass": {
+      "label": "BASS",
+      "desc": "Precision",
+      "color": "var(--accent-pink)"
+    },
+    "melody": {
+      "label": "MELODY",
+      "desc": "Harmony",
+      "color": "var(--accent-green)"
+    }
+  },
+  "layers": {
+    "drums": {
+      "src": "/audio/drums0.mp3",
+      "broken": true
+    },
+    "chords": {
+      "src": "/audio/chords0.mp3",
+      "broken": true
+    },
+    "bass": {
+      "src": "/audio/bass0.mp3",
+      "broken": true
+    },
+    "melody": null
+  },
+  "status": "published",
+  "concept": "loops",
+  "mode": "stdout",
+  "hiddenTests": [],
+  "entry": {},
+  "publicTests": [],
+  "practiceHint": {
+    "python": "range stops before its upper bound. Count the lines printed, starting with 0.",
+    "javascript": "Start at 0 and compare the loop counter with the exclusive upper bound. Log one number per line."
+  }
+}
